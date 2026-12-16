@@ -404,6 +404,20 @@
 
 
 
+
+  /* ── 학기 중 / 방학 구간 전환 UI ── */
+  .badge.sem{background:var(--c-school-bg);border-color:var(--c-school);color:var(--c-school)}
+  .badge.jump{cursor:pointer;background:var(--bc-soft);border-color:var(--bc);color:var(--bc);font-family:inherit;font-weight:800;-webkit-tap-highlight-color:transparent}
+  .badge.jump:active{transform:translateY(1px)}
+  .week-special.semweek{background:var(--c-school-bg);border-color:var(--c-school)}
+  .vac-toggle{display:block;width:100%;margin:14px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--bc);background:var(--bc-soft);color:var(--bc);font-family:Jua,sans-serif;font-size:13.5px;font-weight:700;text-align:center;cursor:pointer;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent}
+  .vac-toggle:active{transform:translateY(1px)}
+  .vac-toggle[hidden], .alerts[hidden], #nunpanel[hidden]{display:none}
+  .blk.holiday{background:var(--c-ride-bg);border-color:var(--c-ride);border-left-color:var(--c-ride)}
+  .blk.holiday .b-time{color:var(--c-ride)}
+  .blk.holiday .b-title{color:var(--c-ride)}
+  .cal-d.sem{background:var(--paper-2)}
+
   /* ── 컴팩트 헤더 ── */
   .tape{display:none}
   .eyebrow{display:none}
@@ -556,9 +570,9 @@
     <span class="tape b"></span>
     <p class="eyebrow">Winter 2027 · Week Timetable</p>
     <h1>우리 가족 주간 일과표
-      <span class="sub">점심 먹고 · 악기 연습 · 학원 숙제까지, 방학 2주 시간표</span>
+      <span class="sub" id="heroSub">점심 먹고 · 악기 연습 · 학원 숙제까지, 방학 2주 시간표</span>
     </h1>
-    <div class="badges">
+    <div class="badges" id="heroBadges">
       <span class="badge">📅 2027. 1. 4(월) ~ 1. 15(금)</span>
       <span class="badge">🎻 1/18~22 MJ 오케스트라 캠프 09:30~12:00</span>
       <span class="badge warn">🏊 1월부터 수영(화·목 18:00) 빠진 것으로 보고 짰어요</span>
@@ -605,6 +619,7 @@
       <div class="cal-months" id="calMonths"></div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-legend">
+        <span><i style="background:var(--paper-2);border:1px solid var(--line-strong)"></i>학기 중 (~1/3)</span>
         <span><i style="background:var(--mj-soft);border:1px solid var(--mj-line)"></i>겨울방학 집중 2주 (1/4~1/15)</span>
         <span><i style="background:var(--c-music-bg);border:1px solid var(--c-music)"></i>오케스트라 캠프 (1/18~1/22)</span>
         <span><i style="background:var(--c-ride-bg);border:1px solid var(--c-ride)"></i>신정 공휴일 (1/1)</span>
@@ -654,6 +669,8 @@
 
     </section>
   </main>
+
+  <button type="button" class="vac-toggle" id="vacToggle" aria-expanded="false" hidden>❄️ 1/4(월) 방학부터 적용되는 안내 (픽업·수학 학원·눈높이) ▾</button>
 
   <div class="alerts">
     <div class="alert">
@@ -707,7 +724,7 @@
   </section>
 
 
-  <p class="foot">체크는 이 기기에 저장돼요 · 시간은 2027년 1월 4~15일 방학 2주 기준 · 블록을 누르면 자세히 보기<br>📲 브라우저 메뉴에서 &lsquo;홈 화면에 추가&rsquo;를 누르면 앱처럼 열려요</p>
+  <p class="foot">체크는 이 기기에 저장돼요 · <span id="footBasis">시간은 2027년 1월 4~15일 방학 2주 기준</span> · 블록을 누르면 자세히 보기<br>📲 브라우저 메뉴에서 &lsquo;홈 화면에 추가&rsquo;를 누르면 앱처럼 열려요</p>
 </div>
 
 <div class="sheet-back" id="sheetBack" aria-hidden="true"></div>
@@ -744,8 +761,11 @@
     free:    {n:"독서·자유"}
   };
 
-  /* ───────── MJ (4학년) ───────── */
-  var MJ = [
+  var N_MJ = "MJ";
+  var N_BC = "BC";
+
+  /* ───────── MJ (4학년) · 겨울방학 (2027-01-04~) ───────── */
+  var MJ_VAC = [
     {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사 · 등교 준비", note:"8:45까지 나갈 준비", meta:["월~금"]},
     {id:"eng", s:"09:00", e:"11:20", days:WEEK, cat:"school", title:"영어 방과후 · Different Countries", note:"3교시(11:20) 종료", meta:["학교"]},
     {id:"hist", s:"11:30", e:"12:10", days:WEEK, cat:"school", title:"역사 4교시", note:"4교시라 하교 버스가 없어요 → 개별 픽업", meta:["학교"]},
@@ -787,8 +807,8 @@
     {kind:"warn", id:"nl_old", s:"19:00", e:"20:00", days:["tue"], title:"눈높이 (기존 19:00)", note:"MJ 수학 학원(19:00~22:00) 라이드와 겹침 → 화 16:00 이동 추천"}
   ];
 
-  /* ───────── BC (2학년) ───────── */
-  var BC = [
+  /* ───────── BC (2학년) · 겨울방학 (2027-01-04~) ───────── */
+  var BC_VAC = [
     {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사",
       noteByDay:{tue:"화·금은 등교가 없어 여유롭게", fri:"화·금은 등교가 없어 여유롭게"}},
     {id:"jump", s:"09:00", e:"11:20", days:["mon","wed"], cat:"school", title:"음악줄넘기 방과후", meta:["학교","월·수"]},
@@ -821,6 +841,58 @@
     {kind:"suggest", id:"nl_mon", s:"16:00", e:"17:00", days:["mon"], title:"눈높이 · 월 16:00~17:00 추천", note:"17:30 토피아 전까지 · 오후가 통째로 비어 있어요"},
     {kind:"suggest", id:"nl_tue", s:"16:00", e:"17:00", days:["tue"], title:"눈높이 · 화 16:00~17:00 추천", note:"17:30 토피아 전에 끝 · 수영 빠진 18:00 자리"},
     {kind:"warn", id:"nl_old", s:"19:00", e:"20:00", days:["tue"], title:"눈높이 (기존 19:00)", note:"그 시간엔 MJ 수학 학원 라이드 → 화 16:00 이동 추천"}
+  ];
+
+
+  /* ───────── 학기 중 시간표 (12월 ~ 2027-01-03) ───────── */
+  /* 12월 실제 MJBC 캘린더(학원·레슨) + 학교 정규 수업(09:00~15:40) 기준. 1/4(월)부터는 아래 방학 시간표가 적용된다. */
+  var MJ_SEM = [
+    {id:"sem_wake", s:"08:00", e:"08:50", days:WEEK, cat:"meal", title:"기상 · 아침 식사 · 등교 준비", note:"8:50 등교 준비", meta:["월~금"]},
+    {id:"sem_school", s:"09:00", e:"15:40", days:WEEK, cat:"school", title:"🏫 학교 정규 수업", note:"8교시 종료 15:40 · 하교", meta:["월~금","학교"]},
+    {id:"sem_snack", s:"15:40", e:"16:20", days:WEEK, cat:"meal", title:"하교 · 간식 · 자유", note:"하교 후 간식 타임"},
+    {id:"sem_study_a", s:"16:20", e:"17:20", days:["mon"], cat:"study", title:"숙제 · 악기 연습", note:"바이올린 연습 · 눈높이 · 토피아 숙제"},
+    {id:"sem_study_b", s:"16:20", e:"17:40", days:["tue","thu"], cat:"study", title:"숙제 · 악기 연습", note:"수학 예습·복습 + 5학년 원리셈"},
+    {id:"sem_vin", s:"16:30", e:"17:30", days:["wed","fri"], cat:"academy", title:"바이올린 레슨", note:"레슨 끝나면 바로 토피아 접속", meta:["수·금 16:30"]},
+    {id:"sem_topi", s:"17:30", e:"19:15", days:["mon","wed","fri"], cat:"academy", title:"토피아 LIVE", noteByDay:{wed:"레슨 끝나고 17:35 접속", fri:"레슨 끝나고 17:35 접속"}, meta:["기기 2대","월·수·금"]},
+    {id:"sem_swim", s:"18:00", e:"19:00", days:["tue","thu"], cat:"academy", title:"수영", meta:["화·목 18:00"]},
+    {id:"sem_nl", s:"19:00", e:"20:00", days:["tue"], cat:"academy", title:"눈높이 (한자·한국사)", meta:["화 19:00"]},
+    {id:"sem_dinner_a", s:"19:20", e:"20:10", days:["mon","wed","fri"], cat:"meal", title:"가족 저녁 식사"},
+    {id:"sem_dinner_b", s:"20:00", e:"20:40", days:["tue"], cat:"meal", title:"저녁 식사", note:"눈높이 끝나고 20:00"},
+    {id:"sem_dinner_c", s:"19:00", e:"19:40", days:["thu"], cat:"meal", title:"저녁 식사", note:"수영 끝나고"},
+    {id:"sem_free_a", s:"20:10", e:"21:30", days:["mon","wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
+    {id:"sem_free_b", s:"20:40", e:"21:30", days:["tue"], cat:"free", title:"자유 · 독서 · 취침 준비"},
+    {id:"sem_free_c", s:"19:40", e:"21:30", days:["thu"], cat:"free", title:"자유 · 독서 · 취침 준비"},
+    {id:"sem_sat_wake", s:"09:30", e:"10:00", days:["sat"], cat:"meal", title:"늦잠 · 아침"},
+    {id:"sem_sat_ar", s:"10:00", e:"11:00", days:["sat"], cat:"free", title:"AR 영어독서 (myON)"},
+    {id:"sem_sat_vprac", s:"11:00", e:"11:40", days:["sat"], cat:"music", title:"바이올린 연습"},
+    {id:"sem_sat_lunch", s:"12:00", e:"13:10", days:["sat"], cat:"meal", title:"점심 식사"},
+    {id:"sem_sat_free", s:"14:00", e:"18:00", days:["sat"], cat:"free", title:"자유 · 휴식 (오후)"}
+  ];
+
+  var BC_SEM = [
+    {id:"sem_wake", s:"08:00", e:"08:50", days:WEEK, cat:"meal", title:"기상 · 아침 식사 · 등교 준비", note:"8:50 등교 준비", meta:["월~금"]},
+    {id:"sem_school", s:"09:00", e:"15:40", days:WEEK, cat:"school", title:"🏫 학교 정규 수업", note:"8교시 종료 15:40 · 하교", meta:["월~금","학교"]},
+    {id:"sem_snack", s:"15:40", e:"16:20", days:WEEK, cat:"meal", title:"하교 · 간식 · 자유", note:"하교 후 간식 타임"},
+    {id:"sem_study", s:"16:20", e:"17:20", days:["mon","tue","wed","fri"], cat:"study", title:"숙제 · 첼로 연습",
+      noteByDay:{
+        mon:"교과셈 + 링크 + 토피아 준비",
+        tue:"교과셈 + 링크 + 토피아 단어·섀도잉 예습",
+        wed:"교과셈 + 링크 + 토피아 단어·섀도잉 예습",
+        fri:"교과셈 + 링크 + 토피아 단어·섀도잉 예습"
+      }},
+    {id:"sem_cello_thu", s:"16:30", e:"17:30", days:["thu"], cat:"academy", title:"첼로 레슨", meta:["목 16:30"]},
+    {id:"sem_topi", s:"17:30", e:"18:10", days:WEEK, cat:"academy", title:"토피아 (비전트랙)", meta:["기기 2대","월~금"]},
+    {id:"sem_cello_mon", s:"18:30", e:"19:30", days:["mon"], cat:"academy", title:"첼로 레슨", meta:["월 18:30"]},
+    {id:"sem_dinner_mon", s:"19:30", e:"20:30", days:["mon"], cat:"meal", title:"저녁 식사 & 자유시간", note:"레슨 끝나고 · 취침 준비"},
+    {id:"sem_dinner", s:"18:10", e:"19:00", days:["tue","wed","fri"], cat:"meal", title:"저녁 식사"},
+    {id:"sem_free", s:"19:00", e:"20:00", days:["tue","wed","fri"], cat:"free", title:"자유시간 · 취침 준비"},
+    {id:"sem_hw_thu", s:"19:00", e:"19:40", days:["thu"], cat:"study", title:"숙제 · 책 읽기"},
+    {id:"sem_free_thu", s:"19:40", e:"20:30", days:["thu"], cat:"free", title:"자유시간 · 취침 준비"},
+    {id:"sem_sat_wake", s:"08:30", e:"10:00", days:["sat"], cat:"meal", title:"아침 · 여유"},
+    {id:"sem_soccer", s:"10:30", e:"12:30", days:["sat"], cat:"academy", title:"BC 축구", meta:["토"]},
+    {id:"sem_sat_lunch", s:"12:30", e:"13:10", days:["sat"], cat:"meal", title:"점심"},
+    {id:"sem_mars", s:"14:00", e:"15:30", days:["sat"], cat:"academy", title:"BC MARS", meta:["토"]},
+    {id:"sem_sat_free", s:"15:30", e:"18:00", days:["sat"], cat:"free", title:"자유 · 놀이"}
   ];
 
   /* ───────── 시간표 그리드 계산 ───────── */
@@ -898,6 +970,15 @@
   function isCampDate(dt){ return dt.y === 2027 && dt.m === 1 && dt.d >= 18 && dt.d <= 22; }
   function holidayOf(dt){ return (dt.m === 1 && dt.d === 1) ? "신정" : null; }
 
+  /* ── 학기 중(~2027-01-03) / 겨울방학(2027-01-04~) 구간 판정 ── */
+  function dnum(dt){ return dt.y * 10000 + dt.m * 100 + dt.d; }
+  function isSemesterDate(dt){ return !!dt && dnum(dt) < 20270104; }
+  function modeOf(dt){ return isSemesterDate(dt) ? "sem" : "vac"; }
+  function dataFor(child, mode){
+    if(child === "mj") return (mode === "sem") ? MJ_SEM : MJ_VAC;
+    return (mode === "sem") ? BC_SEM : BC_VAC;
+  }
+
   var TODAY = kstNow().date;
   var TODAY_REAL = (function(){
     var dw = kstNow().dow;
@@ -906,6 +987,7 @@
   var WEEK_START = weekStartOf(TODAY);
   var CAL_VIEW = { y: TODAY.y, m: TODAY.m };
   var CAL_OPEN = false;
+  var VAC_OPEN = false;
 
   var state = {
     tab: ssGet("fs_tab") || "mj"
@@ -932,12 +1014,9 @@
   function regKey(child, day, id){ return child + "|" + day + "|" + id; }
 
   /* ───────── 한 칸(아이 × 요일) 블록 배치 ───────── */
-  function buildLane(child, day){
-    var data = (child === "mj") ? MJ : BC;
-    var wsDates = weekDates(WEEK_START);
-    var di = 0;
-    for(var dd=0; dd<DAYS.length; dd++){ if(DAYS[dd].k === day){ di = dd; break; } }
-    var colDate = wsDates[di];
+  function buildLane(child, day, colDate){
+    if(holidayOf(colDate)) return holidayBlockHtml(child, day, colDate);
+    var data = dataFor(child, modeOf(colDate));
     var list = [];
     for(var i=0;i<data.length;i++){
       var it = data[i];
@@ -960,7 +1039,7 @@
     }
 
     /* 오케스트라 캠프 주간(1/18~1/22): MJ 오전에 캠프 안내 배지 강조 */
-    if(child === "mj" && isCampDate(colDate)){
+    if(child === "mj" && isCampDate(colDate) && modeOf(colDate) === "vac"){
       var cs = parseMin("09:30"), ce = parseMin("12:00");
       ovls.push({ it: { kind: "camp", id: "camp", s: "09:30", e: "12:00",
         title: "🎻 오케스트라 캠프 09:30~12:00", note: "1/18~1/22 · 오전은 오케스트라 캠프" }, s: cs, e: ce, dur: ce - cs });
@@ -1026,6 +1105,18 @@
     }
 
     return html;
+  }
+
+  function holidayBlockHtml(child, day, colDate){
+    var hol = holidayOf(colDate);
+    var s = parseMin("08:00"), e = parseMin("21:30");
+    var it = { id: "holiday", s: "08:00", e: "21:30", cat: "free",
+               title: "🎌 " + hol + " 공휴일 — 학원·레슨 휴강",
+               note: "가족과 함께 쉬는 날 · 오늘은 일정이 없어요",
+               meta: [hol + " 공휴일", "휴강"] };
+    var dur = e - s;
+    var st = "top:0px;height:" + (dur * PXMIN).toFixed(2) + "px;";
+    return blockHtml(child, day, {it: it, s: s, e: e, dur: dur}, "blk cat-free holiday", st, false, false);
   }
 
   function blockHtml(child, day, x, cls, st, isMicro, isOvl){
@@ -1106,11 +1197,11 @@
       if(duo){
         h += '<div class="tt-duo">';
         for(var c=0;c<children.length;c++){
-          h += '<div class="tt-lane ' + children[c] + '">' + buildLane(children[c], day2.k) + nl + '</div>';
+          h += '<div class="tt-lane ' + children[c] + '">' + buildLane(children[c], day2.k, dt2) + nl + '</div>';
         }
         h += '</div>';
       } else {
-        h += '<div class="tt-lane ' + children[0] + '">' + buildLane(children[0], day2.k) + nl + '</div>';
+        h += '<div class="tt-lane ' + children[0] + '">' + buildLane(children[0], day2.k, dt2) + nl + '</div>';
       }
       h += '</td>';
     }
@@ -1153,8 +1244,8 @@
   }
 
   /* ───────── 진행률 ───────── */
-  function progressOf(child){
-    var data = (child === "mj") ? MJ : BC;
+  function progressOf(child, mode){
+    var data = dataFor(child, mode || modeOf(WEEK_START));
     var total = 0, done = 0;
     for(var i=0;i<data.length;i++){
       var it = data[i];
@@ -1167,7 +1258,8 @@
     return {total: total, done: done};
   }
   function updateProgress(){
-    var pm = progressOf("mj"), pb = progressOf("bc");
+    var vmode = modeOf(WEEK_START);
+    var pm = progressOf("mj", vmode), pb = progressOf("bc", vmode);
     var e1 = document.getElementById("prog-mj");
     var e2 = document.getElementById("prog-bc");
     var e3 = document.getElementById("prog-duo");
@@ -1290,6 +1382,8 @@
     if(t.closest("#wkPrev")){ shiftWeek(-7); return; }
     if(t.closest("#wkNext")){ shiftWeek(7); return; }
     if(t.closest("#wkToday")){ gotoWeekOf(TODAY); return; }
+    if(t.closest("#jumpVac")){ gotoWeekOf({ y: 2027, m: 1, d: 4 }); return; }
+    if(t.closest("#vacToggle")){ VAC_OPEN = !VAC_OPEN; renderChrome(); return; }
     if(t.closest("#calToggle")){
       CAL_OPEN = !CAL_OPEN;
       if(CAL_OPEN){ CAL_VIEW = { y: WEEK_START.y, m: WEEK_START.m }; }
@@ -1345,8 +1439,8 @@
   /* ───────── 실시간 현황 카드 · 주간 날짜 바 · 달력 ───────── */
   function fmtHM(mins){ return pad2(Math.floor(mins / 60)) + ":" + pad2(mins % 60); }
 
-  function dayBlocks(child, dayK){
-    var data = (child === "mj") ? MJ : BC;
+  function dayBlocks(child, dayK, dt){
+    var data = dataFor(child, modeOf(dt || TODAY));
     var out = [];
     for(var i=0;i<data.length;i++){
       var it = data[i];
@@ -1359,15 +1453,16 @@
   }
 
   function nextBlockText(child, dayK, min, dowIdx){
-    var todayList = dayK ? dayBlocks(child, dayK) : [];
+    var todayList = (dayK && !holidayOf(TODAY)) ? dayBlocks(child, dayK, TODAY) : [];
     for(var i=0;i<todayList.length;i++){
       if(todayList[i].s > min) return "다음: " + fmtHM(todayList[i].s) + " " + todayList[i].it.title;
     }
     for(var off=1; off<=7; off++){
-      var idx = (dowIdx + off) % 7;
+      var nd = addDays(TODAY, off);
+      var idx = dowOf(nd);
       var dk = (idx >= 1 && idx <= 6) ? DAYS[idx - 1].k : null;
-      if(!dk) continue;
-      var list = dayBlocks(child, dk);
+      if(!dk || holidayOf(nd)) continue;
+      var list = dayBlocks(child, dk, nd);
       if(list.length){
         var when = (off === 1) ? "내일" : (dayName(dk) + "요일");
         return "다음: " + when + " " + fmtHM(list[0].s) + " " + list[0].it.title;
@@ -1391,7 +1486,14 @@
       nEl.textContent = nextBlockText(child, null, info.min, info.dow);
       return;
     }
-    var list = dayBlocks(child, dayK);
+    if(holidayOf(TODAY)){
+      cell.classList.add("rest");
+      tEl.textContent = "🎌 " + holidayOf(TODAY) + " 공휴일 휴강";
+      rEl.textContent = "오늘은 학원·레슨이 없어요";
+      nEl.textContent = nextBlockText(child, null, info.min, info.dow);
+      return;
+    }
+    var list = dayBlocks(child, dayK, TODAY);
     var active = null;
     for(var i=0;i<list.length;i++){
       if(list[i].s <= info.min && info.min < list[i].e){ active = list[i]; break; }
@@ -1433,6 +1535,47 @@
     return head + " · " + range;
   }
 
+  function renderChrome(){
+    var mode = modeOf(WEEK_START);
+    var badges = document.getElementById("heroBadges");
+    if(badges){
+      var h = "";
+      if(mode === "sem"){
+        h += '<span class="badge sem">🏫 학기 중 일정 · 방학 시간표는 1/4(월)부터 적용</span>';
+        h += '<button type="button" class="badge jump" id="jumpVac">❄️ 1월 방학 시간표 보기</button>';
+      } else {
+        h += '<span class="badge">📅 2027. 1. 4(월) ~ 1. 15(금) · 겨울방학 집중 2주</span>';
+        h += '<span class="badge">🎻 1/18~22 ' + N_MJ + ' 오케스트라 캠프 09:30~12:00</span>';
+        h += '<span class="badge warn">🏊 1월부터 수영(화·목 18:00) 빠진 것으로 보고 짰어요</span>';
+      }
+      badges.innerHTML = h;
+    }
+    var sub = document.getElementById("heroSub");
+    if(sub) sub.textContent = (mode === "sem")
+      ? "학교 수업 · 학원 · 레슨 · 숙제까지, 12월 학기 중 시간표"
+      : "점심 먹고 · 악기 연습 · 학원 숙제까지, 방학 2주 시간표";
+    var fb = document.getElementById("footBasis");
+    if(fb) fb.textContent = (mode === "sem")
+      ? "시간은 12월 학기 중(~2027. 1. 3) 기준"
+      : "시간은 2027년 1월 4~15일 방학 2주 기준";
+
+    /* 아래 안내 카드는 학기 중에는 접어 두고, 1/4(월) 방학 주간에만 펼친다 */
+    var sem = (mode === "sem");
+    var alerts = document.querySelector(".alerts");
+    var nun = document.getElementById("nunpanel");
+    var tg = document.getElementById("vacToggle");
+    if(alerts && nun && tg){
+      var show = !sem || VAC_OPEN;
+      alerts.hidden = !show;
+      nun.hidden = !show;
+      tg.hidden = !sem;
+      tg.setAttribute("aria-expanded", VAC_OPEN ? "true" : "false");
+      tg.textContent = VAC_OPEN
+        ? "❄️ 1/4(월) 방학부터 적용되는 안내 접기 ▴"
+        : "❄️ 1/4(월) 방학부터 적용되는 안내 (픽업·수학 학원·눈높이) ▾";
+    }
+  }
+
   function renderWeekBar(){
     var el = document.getElementById("wkLabel");
     if(el){
@@ -1449,14 +1592,19 @@
         if(isCampDate(dd)) hasCamp = true;
         if(isIntensiveDate(dd)) anyIntens = true;
       }
+      var vmode = modeOf(WEEK_START);
       if(holDt){
         cls += " holweek";
         html += '<div>🎌 ' + holDt.m + '/' + holDt.d + '(' + dn(holDt) + ') 신정 공휴일 — 학원·레슨 휴강 · 바이올린 연습도 쉽니다</div>';
       }
       if(hasCamp){
-        html += '<div>🎻 1/18~1/22 MJ 오케스트라 캠프 09:30~12:00 — 오전은 캠프로!</div>';
+        cls += " campweek";
+        html += '<div>🎻 1/18~1/22 ' + N_MJ + ' 오케스트라 캠프 09:30~12:00 — 오전은 캠프로!</div>';
       }
-      if(!holDt && !hasCamp && anyIntens){
+      if(vmode === "sem"){
+        if(!holDt) cls += " semweek";
+        html += '<div>🏫 학기 중 일정 · 겨울방학 시간표는 1/4(월)부터 적용</div>';
+      } else if(!holDt && !hasCamp && anyIntens){
         html += '<div>🌴 겨울방학 집중 2주 (1/4~1/15) 주간 일과표</div>';
       }
       sp.className = cls;
@@ -1467,6 +1615,7 @@
       if(CAL_OPEN) calBtn.classList.add("on"); else calBtn.classList.remove("on");
       calBtn.setAttribute("aria-expanded", CAL_OPEN ? "true" : "false");
     }
+    renderChrome();
   }
 
   function renderCalendar(){
@@ -1503,6 +1652,7 @@
       var dt = { y: CAL_VIEW.y, m: CAL_VIEW.m, d: d };
       var cls = "cal-d";
       var mark = "";
+      if(isSemesterDate(dt)){ cls += " sem"; }
       if(isIntensiveDate(dt)){ cls += " intens"; mark = "집중"; }
       if(isCampDate(dt)){ cls += " camp"; mark = "캠프"; }
       if(holidayOf(dt)){ cls += " hol"; mark = "신정"; }
