@@ -47,6 +47,7 @@
     --c-free:#5F7F2E;
     --c-free-bg:#EFF5E2;
     --hl:rgba(255,214,92,.55);
+    --now:#E5484D;
     --shadow:0 1px 1px rgba(90,70,40,.05), 0 8px 20px -14px rgba(90,70,40,.35);
     --r:14px;
     --hr:56px;
@@ -83,6 +84,7 @@
       --c-free:#A9C777;
       --c-free-bg:#1E2A12;
       --hl:rgba(255,214,92,.22);
+      --now:#FF7A7A;
       --shadow:0 1px 1px rgba(0,0,0,.4), 0 10px 24px -16px rgba(0,0,0,.9);
     }
   }
@@ -400,6 +402,87 @@
   }
   .reco-note{font-size:10.5px;font-weight:600;color:var(--ink-soft);margin-left:auto}
 
+
+
+  /* ── 컴팩트 헤더 ── */
+  .tape{display:none}
+  .eyebrow{display:none}
+  .hero{padding:8px 0 0}
+  h1{font-size:21px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+  h1 .sub{display:inline;margin-top:0;font-size:11.5px}
+  .badges{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .badges::-webkit-scrollbar{display:none}
+  .badge{white-space:nowrap;font-size:10.5px;padding:2px 8px}
+
+  /* ── 지금 MJ · BC 실시간 현황 카드 ── */
+  .now-card{margin:8px 0 0;padding:10px 11px 9px;background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+  .now-h{font-family:Jua,sans-serif;font-size:14px;margin:0 0 7px;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px}
+  .now-h small{font-family:Pretendard,sans-serif;font-size:10px;font-weight:600;color:var(--ink-faint)}
+  .now-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .now-cell{min-width:0;border-radius:12px;padding:8px 9px 7px;background:var(--mj-soft);border:1px solid var(--mj-line)}
+  .now-cell.bc{background:var(--bc-soft);border-color:var(--bc-line)}
+  .now-k{font-family:Jua,sans-serif;font-size:11.5px;margin:0 0 2px;color:var(--mj);white-space:nowrap}
+  .now-cell.bc .now-k{color:var(--bc)}
+  .now-t{font-size:13px;font-weight:800;line-height:1.3;margin:0;color:var(--ink);word-break:keep-all}
+  .now-cell.rest .now-t{color:var(--ink-soft)}
+  .now-r{font-size:10.5px;font-weight:700;color:var(--ink-soft);margin:2px 0 0;font-family:"JetBrains Mono",ui-monospace,monospace;line-height:1.35}
+  .now-n{font-size:10px;font-weight:600;color:var(--ink-soft);margin:4px 0 0;line-height:1.35;word-break:keep-all}
+  .now-n:empty{display:none}
+
+  /* ── 주간 날짜 바 + 달력 ── */
+  .weekbar{display:flex;align-items:center;gap:5px;margin:9px 0 0}
+  .wb-btn{flex:0 0 auto;cursor:pointer;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 8px;font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:700;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent;box-shadow:var(--shadow)}
+  .wb-btn:active{transform:translateY(1px)}
+  .wb-btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .wb-label{flex:1 1 auto;min-width:0;text-align:center;font-family:Jua,sans-serif;font-size:13px;line-height:1.25;color:var(--ink)}
+  .wb-now{display:inline-block;font-family:Pretendard,sans-serif;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;background:var(--ink);color:var(--paper);vertical-align:1px;margin-left:2px}
+  .week-tools{display:flex;gap:5px;justify-content:flex-end;margin:5px 0 0}
+  .week-special{margin:6px 0 0;padding:7px 10px;border-radius:11px;background:var(--mj-soft);border:1px dashed var(--mj-line);font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.45}
+  .week-special:empty{display:none}
+  .week-special.campweek{background:var(--c-music-bg);border-color:var(--c-music)}
+  .week-special.holweek{background:var(--c-ride-bg);border-color:var(--c-ride)}
+  .cal-panel{margin:6px 0 0;padding:10px 10px 8px;background:var(--card);border:1px solid var(--line-strong);border-radius:14px;box-shadow:var(--shadow)}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .cal-title{font-family:Jua,sans-serif;font-size:15px}
+  .cal-months{display:flex;gap:4px;justify-content:center;margin:7px 0}
+  .cal-m{font-family:Pretendard,sans-serif;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);cursor:pointer}
+  .cal-m.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .cal-dow{text-align:center;font-size:10px;font-weight:700;color:var(--ink-faint);padding:2px 0}
+  .cal-dow.sun{color:var(--c-ride)}
+  .cal-d{position:relative;border:1px solid transparent;background:transparent;border-radius:9px;padding:4px 0 3px;cursor:pointer;color:var(--ink);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:600;line-height:1.2;min-height:36px;-webkit-tap-highlight-color:transparent}
+  .cal-d.empty{visibility:hidden}
+  .cal-d .cd-n{display:block}
+  .cal-d .cd-mark{display:block;font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;line-height:1.15;margin-top:1px}
+  .cal-d.intens{background:var(--mj-soft)}
+  .cal-d.intens .cd-mark{color:var(--mj)}
+  .cal-d.camp{background:var(--c-music-bg)}
+  .cal-d.camp .cd-mark{color:var(--c-music)}
+  .cal-d.hol{background:var(--c-ride-bg)}
+  .cal-d.hol .cd-mark{color:var(--c-ride)}
+  .cal-d.inweek{box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+  .cal-d.today{box-shadow:inset 0 0 0 2px var(--ink)}
+  .cal-legend{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:8px;font-size:10px;font-weight:600;color:var(--ink-soft)}
+  .cal-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:3px;vertical-align:-1px}
+
+  /* ── 요일 헤더 날짜·캠프 배지 ── */
+  .dh-d{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;font-weight:700;color:var(--ink-soft);line-height:1.15;white-space:nowrap}
+  .dh-d.today-d{color:var(--accent)}
+  .dh-d.hol-d{color:var(--c-ride)}
+  .dh-camp{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-music);background:var(--c-music-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
+  .tt-table thead th{height:auto;min-height:54px;padding:4px 3px 3px}
+  .tt-table.duo thead th{height:auto;min-height:66px}
+
+  /* ── 현재 시각선 ── */
+  .now-line{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:var(--now);z-index:6;pointer-events:none}
+  .now-line::before{content:"";position:absolute;left:-3px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--now);box-shadow:0 0 0 2px var(--card)}
+  .now-tag{position:absolute;right:2px;top:-8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8px;font-weight:700;line-height:14px;padding:0 4px;border-radius:4px;background:var(--now);color:#fff;white-space:nowrap}
+
+  /* ── 오케스트라 캠프 오버레이 ── */
+  .blk.ovl.camp{background:var(--c-music-bg);background:color-mix(in srgb, var(--c-music-bg) 80%, transparent);border:1.5px solid var(--c-music);border-left:1.5px solid var(--c-music)}
+  .blk.ovl.camp .b-olabel{color:var(--c-music)}
+  .blk.ovl.camp .b-title{color:var(--c-music)}
+
   .foot{font-size:10.5px;color:var(--ink-faint);text-align:center;margin:18px 0 0;line-height:1.6}
 
   /* 공용 태그·칩 */
@@ -482,20 +565,54 @@
     </div>
   </header>
 
-  <div class="alerts">
-    <div class="alert">
-      <p class="alert-t">🚗 12:10 MJ 역사 개별 픽업 (월~금)</p>
-      <p class="alert-n">4교시라 하교 버스 없음 · 12:02 집 출발, 집↔학교 차 8분</p>
+  <!-- ── 지금 MJ · BC 실시간 현황 (KST · 1분마다 자동 갱신) ── -->
+  <section class="now-card" id="nowCard" aria-label="지금 MJ · BC 뭐 할 시간?">
+    <h2 class="now-h">⏱ 지금 MJ · BC 뭐 할 시간? <small id="nowStamp"></small></h2>
+    <div class="now-grid">
+      <div class="now-cell mj" id="now-mj" aria-live="polite">
+        <p class="now-k">💜 MJ · 지금</p>
+        <p class="now-t" id="now-mj-t">…</p>
+        <p class="now-r" id="now-mj-r"></p>
+        <p class="now-n" id="now-mj-n"></p>
+      </div>
+      <div class="now-cell bc" id="now-bc" aria-live="polite">
+        <p class="now-k">💙 BC · 지금</p>
+        <p class="now-t" id="now-bc-t">…</p>
+        <p class="now-r" id="now-bc-r"></p>
+        <p class="now-n" id="now-bc-n"></p>
+      </div>
     </div>
-    <div class="alert acad">
-      <p class="alert-t">🚗 수학 학원 출발 화·목 18:30 / 금 20:00</p>
-      <p class="alert-n">집 → 학원 차 21분 · 22:00 하원 픽업 (귀가 22:25)</p>
+  </section>
+
+  <!-- ── 주간 날짜 바 + 달력 토글 ── -->
+  <section class="week-card" aria-label="주간 날짜와 달력">
+    <div class="weekbar">
+      <button type="button" class="wb-btn" id="wkPrev" aria-label="이전 주">‹ 이전 주</button>
+      <div class="wb-label" id="wkLabel"></div>
+      <button type="button" class="wb-btn" id="wkNext" aria-label="다음 주">다음 주 ›</button>
     </div>
-    <div class="alert music">
-      <p class="alert-t">🎻 첼로 오전 시간 상의 후 변경 예정</p>
-      <p class="alert-n">화·금 오전 10:00~11:00 또는 10:30~11:30 후보</p>
+    <div class="week-tools">
+      <button type="button" class="wb-btn" id="wkToday">오늘</button>
+      <button type="button" class="wb-btn" id="calToggle" aria-expanded="false" aria-controls="calPanel">📅 달력</button>
     </div>
-  </div>
+    <div class="week-special" id="weekSpecial"></div>
+    <div class="cal-panel" id="calPanel" hidden>
+      <div class="cal-head">
+        <button type="button" class="wb-btn" id="calPrev" aria-label="이전 달">‹</button>
+        <div class="cal-title" id="calTitle"></div>
+        <button type="button" class="wb-btn" id="calNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-months" id="calMonths"></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i style="background:var(--mj-soft);border:1px solid var(--mj-line)"></i>겨울방학 집중 2주 (1/4~1/15)</span>
+        <span><i style="background:var(--c-music-bg);border:1px solid var(--c-music)"></i>오케스트라 캠프 (1/18~1/22)</span>
+        <span><i style="background:var(--c-ride-bg);border:1px solid var(--c-ride)"></i>신정 공휴일 (1/1)</span>
+        <span><i style="background:var(--card);border:2px solid var(--ink)"></i>오늘</span>
+      </div>
+    </div>
+  </section>
+
 
   <nav class="tabs" role="tablist" aria-label="보기 선택">
     <div class="tabs-inner">
@@ -504,13 +621,6 @@
       <button class="tab" role="tab" data-tab="all" aria-selected="false" aria-label="📋 함께 보기 (나란히)"><span class="tn">📋 함께 보기</span><span class="ts">나란히</span></button>
     </div>
   </nav>
-
-  <div class="reco" role="note" aria-label="눈높이 조정 추천">
-    <span class="reco-k">📌 눈높이 조정 추천</span>
-    <span class="reco-badge">화 16:00~17:00 추천</span>
-    <span class="reco-badge">월 16:00~17:00 추천</span>
-    <span class="reco-note">기존 화 19:00은 수학 학원 라이드와 겹쳐요</span>
-  </div>
 
   <main>
     <section class="view" id="view-mj" role="tabpanel" aria-label="MJ 시간표">
@@ -542,37 +652,60 @@
       <p class="swipe-hint duo">↔ 시간표 안을 옆으로 밀면 토요일까지 보여요 · 블록을 누르면 자세히 보여요</p>
       <div class="tt-scroll"><div class="tt-tblwrap" id="grid-all"></div></div>
 
-      <section class="panel" id="nunpanel">
-        <h2>📌 눈높이 조정 추천</h2>
-        <p class="panel-lead">
-          지금은 <b>화요일 19:00</b>인데 MJ가 <b>수학 학원(19:00~22:00)</b> 라이드와 겹쳐요.
-          1월부터 수영(화·목 18:00)이 빠져서 <b>화요일 오후 4시</b>가 제일 깔끔해요.
-        </p>
-        <ol class="opts">
-          <li class="opt best">
-            <span class="rank">1순위 · 가장 좋아요</span>
-            <b>화요일 16:00~17:00</b>
-            BC 17:30 토피아, MJ 17:40 이른 저녁 → 18:30 출발 전에 딱 끝나요. 두 아이 모두 집에 있는 시간이고, 수영이 빠진 18:00 자리도 비어요.
-          </li>
-          <li class="opt">
-            <span class="rank">2순위</span>
-            <b>월요일 16:00~17:00</b>
-            둘 다 17:30 토피아 전이에요. 월요일은 MJ가 바이올린 레슨이 없는 날이라 16:30~17:30이 비어 있어요.
-          </li>
-          <li class="opt">
-            <span class="rank">대안</span>
-            <b>14:30~16:00 (낮 시간)</b>
-            숙제 타임 뒤·AR 독서 앞이라 좋지만, MJ 악기 연습(13:10~14:00)이 끝나자마자라 쉬는 시간이 짧아요.
-          </li>
-          <li class="opt avoid">
-            <span class="rank">피할 시간</span>
-            <b>17:30~19:30 · 화·목 18:30 이후 · 금 20:00 이후</b>
-            토피아·수학 학원 라이드와 겹칩니다. 목요일 15:30~16:20도 BC 첼로 레슨(16:30)과 붙어 빠듯해요.
-          </li>
-        </ol>
-      </section>
     </section>
   </main>
+
+  <div class="alerts">
+    <div class="alert">
+      <p class="alert-t">🚗 12:10 MJ 역사 개별 픽업 (월~금)</p>
+      <p class="alert-n">4교시라 하교 버스 없음 · 12:02 집 출발, 집↔학교 차 8분</p>
+    </div>
+    <div class="alert acad">
+      <p class="alert-t">🚗 수학 학원 출발 화·목 18:30 / 금 20:00</p>
+      <p class="alert-n">집 → 학원 차 21분 · 22:00 하원 픽업 (귀가 22:25)</p>
+    </div>
+    <div class="alert music">
+      <p class="alert-t">🎻 첼로 오전 시간 상의 후 변경 예정</p>
+      <p class="alert-n">화·금 오전 10:00~11:00 또는 10:30~11:30 후보</p>
+    </div>
+  </div>
+
+  <section class="panel" id="nunpanel">
+    <h2>📌 눈높이 조정 추천</h2>
+    <div class="reco" role="note" aria-label="눈높이 조정 추천 배지">
+      <span class="reco-k">📌 눈높이 조정 추천</span>
+      <span class="reco-badge">화 16:00~17:00 추천</span>
+      <span class="reco-badge">월 16:00~17:00 추천</span>
+      <span class="reco-note">기존 화 19:00은 수학 학원 라이드와 겹쳐요</span>
+    </div>
+    <p class="panel-lead">
+      지금은 <b>화요일 19:00</b>인데 MJ가 <b>수학 학원(19:00~22:00)</b> 라이드와 겹쳐요.
+      1월부터 수영(화·목 18:00)이 빠져서 <b>화요일 오후 4시</b>가 제일 깔끔해요.
+    </p>
+    <ol class="opts">
+      <li class="opt best">
+        <span class="rank">1순위 · 가장 좋아요</span>
+        <b>화요일 16:00~17:00</b>
+        BC 17:30 토피아, MJ 17:40 이른 저녁 → 18:30 출발 전에 딱 끝나요. 두 아이 모두 집에 있는 시간이고, 수영이 빠진 18:00 자리도 비어요.
+      </li>
+      <li class="opt">
+        <span class="rank">2순위</span>
+        <b>월요일 16:00~17:00</b>
+        둘 다 17:30 토피아 전이에요. 월요일은 MJ가 바이올린 레슨이 없는 날이라 16:30~17:30이 비어 있어요.
+      </li>
+      <li class="opt">
+        <span class="rank">대안</span>
+        <b>14:30~16:00 (낮 시간)</b>
+        숙제 타임 뒤·AR 독서 앞이라 좋지만, MJ 악기 연습(13:10~14:00)이 끝나자마자라 쉬는 시간이 짧아요.
+      </li>
+      <li class="opt avoid">
+        <span class="rank">피할 시간</span>
+        <b>17:30~19:30 · 화·목 18:30 이후 · 금 20:00 이후</b>
+        토피아·수학 학원 라이드와 겹칩니다. 목요일 15:30~16:20도 BC 첼로 레슨(16:30)과 붙어 빠듯해요.
+      </li>
+    </ol>
+  </section>
+
 
   <p class="foot">체크는 이 기기에 저장돼요 · 시간은 2027년 1월 4~15일 방학 2주 기준 · 블록을 누르면 자세히 보기<br>📲 브라우저 메뉴에서 &lsquo;홈 화면에 추가&rsquo;를 누르면 앱처럼 열려요</p>
 </div>
@@ -735,10 +868,44 @@
   function ssSet(k,v){ try{ if(SS) SS.setItem(k,v); }catch(e){} }
 
   /* ───────── 상태 ───────── */
+  /* ───────── 날짜 계산 (항상 KST 기준) ───────── */
+  function kstNow(){
+    var t = new Date();
+    var k = new Date(t.getTime() + 9 * 3600 * 1000);
+    var y = k.getUTCFullYear(), mo = k.getUTCMonth() + 1, da = k.getUTCDate();
+    var dw = k.getUTCDay(), h = k.getUTCHours(), mi = k.getUTCMinutes();
+    return { y: y, m: mo, d: da, dow: dw, h: h, mi: mi, min: h * 60 + mi,
+             date: { y: y, m: mo, d: da },
+             dayKey: (dw >= 1 && dw <= 6) ? DAYS[dw - 1].k : null };
+  }
+  function addDays(dt, n){
+    var t = new Date(Date.UTC(dt.y, dt.m - 1, dt.d) + n * 86400000);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+  }
+  function dowOf(dt){ return new Date(Date.UTC(dt.y, dt.m - 1, dt.d)).getUTCDay(); }
+  function sameDay(a, b){ return !!a && !!b && a.y === b.y && a.m === b.m && a.d === b.d; }
+  function weekStartOf(dt){
+    var dw = dowOf(dt);
+    return addDays(dt, (dw === 0) ? 1 : (1 - dw));   /* 월요일 시작 · 일요일은 다음주 월요일 기준 */
+  }
+  function weekDates(ws){
+    var out = [];
+    for(var i = 0; i < 6; i++) out.push(addDays(ws, i));
+    return out;
+  }
+  function dn(dt){ return ["일","월","화","수","목","금","토"][dowOf(dt)]; }
+  function isIntensiveDate(dt){ return dt.y === 2027 && dt.m === 1 && dt.d >= 4 && dt.d <= 15; }
+  function isCampDate(dt){ return dt.y === 2027 && dt.m === 1 && dt.d >= 18 && dt.d <= 22; }
+  function holidayOf(dt){ return (dt.m === 1 && dt.d === 1) ? "신정" : null; }
+
+  var TODAY = kstNow().date;
   var TODAY_REAL = (function(){
-    var d = new Date().getDay();     /* 0=일 … 6=토 */
-    return (d >= 1 && d <= 6) ? DAYS[d - 1].k : null;
+    var dw = kstNow().dow;
+    return (dw >= 1 && dw <= 6) ? DAYS[dw - 1].k : null;
   })();
+  var WEEK_START = weekStartOf(TODAY);
+  var CAL_VIEW = { y: TODAY.y, m: TODAY.m };
+  var CAL_OPEN = false;
 
   var state = {
     tab: ssGet("fs_tab") || "mj"
@@ -767,6 +934,10 @@
   /* ───────── 한 칸(아이 × 요일) 블록 배치 ───────── */
   function buildLane(child, day){
     var data = (child === "mj") ? MJ : BC;
+    var wsDates = weekDates(WEEK_START);
+    var di = 0;
+    for(var dd=0; dd<DAYS.length; dd++){ if(DAYS[dd].k === day){ di = dd; break; } }
+    var colDate = wsDates[di];
     var list = [];
     for(var i=0;i<data.length;i++){
       var it = data[i];
@@ -786,6 +957,13 @@
       if(x.it.kind) ovls.push(x);
       else if(x.dur < MICRO_MIN) micros.push(x);
       else normals.push(x);
+    }
+
+    /* 오케스트라 캠프 주간(1/18~1/22): MJ 오전에 캠프 안내 배지 강조 */
+    if(child === "mj" && isCampDate(colDate)){
+      var cs = parseMin("09:30"), ce = parseMin("12:00");
+      ovls.push({ it: { kind: "camp", id: "camp", s: "09:30", e: "12:00",
+        title: "🎻 오케스트라 캠프 09:30~12:00", note: "1/18~1/22 · 오전은 오케스트라 캠프" }, s: cs, e: ce, dur: ce - cs });
     }
 
     /* 실제 겹침이 있으면 칸을 나눠 배치 */
@@ -843,7 +1021,7 @@
       var top4 = (x4.s - DAY_START) * PXMIN;
       var h4 = Math.max(x4.dur, MICRO_MIN) * PXMIN;
       var st4 = "top:" + top4.toFixed(2) + "px;height:" + h4.toFixed(2) + "px;";
-      var cls4 = "blk ovl " + (x4.it.kind === "warn" ? "warn" : "suggest");
+      var cls4 = "blk ovl " + (x4.it.kind === "warn" ? "warn" : (x4.it.kind === "camp" ? "camp" : "suggest"));
       html += blockHtml(child, day, x4, cls4, st4, false, true);
     }
 
@@ -858,7 +1036,7 @@
 
     var inner = "";
     if(isOvl){
-      inner += '<div class="b-olabel">' + (it.kind === "warn" ? "⚠️ 겹침" : "📌 추천 슬롯") + '</div>';
+      inner += '<div class="b-olabel">' + (it.kind === "warn" ? "⚠️ 겹침" : (it.kind === "camp" ? "🎻 캠프" : "📌 추천 슬롯")) + '</div>';
       inner += '<div class="b-title">' + esc(it.title) + '</div>';
     } else if(isMicro){
       inner += '<span class="b-title">' + esc(it.title) + '</span><span class="b-chk" aria-hidden="true">✓</span>';
@@ -879,6 +1057,11 @@
   function gridHtml(children){
     var duo = children.length > 1;
     var h = '<table class="tt-table' + (duo ? " duo" : "") + '">';
+    var dates = weekDates(WEEK_START);
+    var nw = kstNow();
+    var nowInRange = nw.min >= DAY_START && nw.min <= DAY_END;
+    var nowTop = (nw.min - DAY_START) * PXMIN;
+    var nowLabel = pad2(nw.h) + ":" + pad2(nw.mi);
 
     h += '<colgroup><col class="cg-sp">';
     for(var c0=0;c0<DAYS.length;c0++) h += '<col>';
@@ -889,12 +1072,16 @@
     h += '<th class="tt-corner" scope="col">시간</th>';
     for(var d=0;d<DAYS.length;d++){
       var day = DAYS[d];
-      var today = TODAY_REAL === day.k;
+      var dt = dates[d];
+      var today = sameDay(dt, TODAY);
+      var hol = holidayOf(dt);
+      var camp = isCampDate(dt);
       h += '<th class="tt-dayhead' + (today ? " today" : "") + (duo ? " duo" : "") + '" scope="col">'
          +   '<div class="hh">'
-         +     '<span class="dh-n">' + esc(day.n)
-         +       (today ? '<span class="today-pill">오늘</span>' : '')
-         +     '</span>'
+         +     '<span class="dh-n">' + esc(day.n) + '</span>'
+         +     '<span class="dh-d' + (today ? " today-d" : "") + (hol ? " hol-d" : "") + '">'
+         +       dt.m + '/' + dt.d + (today ? ' 오늘' : '') + (hol ? ' ' + hol : '') + '</span>'
+         +     (camp ? '<span class="dh-camp">🎻 캠프</span>' : '')
          +     (duo ? '<span class="duo-keys"><i class="k mj">MJ</i><i class="k bc">BC</i></span>' : '')
          +   '</div>'
          + '</th>';
@@ -912,22 +1099,28 @@
     /* 월~토 6개 날짜 열 */
     for(var d2=0; d2<DAYS.length; d2++){
       var day2 = DAYS[d2];
-      var today2 = TODAY_REAL === day2.k;
+      var dt2 = dates[d2];
+      var today2 = sameDay(dt2, TODAY);
       h += '<td class="tt-daycell' + (today2 ? " today" : "") + '">';
+      var nl = (today2 && nowInRange) ? nowLineHtml(nowTop, nowLabel) : "";
       if(duo){
         h += '<div class="tt-duo">';
         for(var c=0;c<children.length;c++){
-          h += '<div class="tt-lane ' + children[c] + '">' + buildLane(children[c], day2.k) + '</div>';
+          h += '<div class="tt-lane ' + children[c] + '">' + buildLane(children[c], day2.k) + nl + '</div>';
         }
         h += '</div>';
       } else {
-        h += '<div class="tt-lane ' + children[0] + '">' + buildLane(children[0], day2.k) + '</div>';
+        h += '<div class="tt-lane ' + children[0] + '">' + buildLane(children[0], day2.k) + nl + '</div>';
       }
       h += '</td>';
     }
 
     h += '</tr></tbody></table>';
     return h;
+  }
+
+  function nowLineHtml(top, label){
+    return '<div class="now-line" style="top:' + top.toFixed(2) + 'px"><span class="now-tag">' + esc(label) + '</span></div>';
   }
 
   function legendHtml(){
@@ -1019,8 +1212,9 @@
 
     var tags = "";
     if(isKind){
-      tags = '<span class="tag ' + (it.kind === "warn" ? "tag-warn" : "tag-sug") + '">'
-           + (it.kind === "warn" ? "⚠️ 겹침 · 피할 시간" : "📌 눈높이 추천 슬롯") + '</span>';
+      if(it.kind === "warn") tags = '<span class="tag tag-warn">⚠️ 겹침 · 피할 시간</span>';
+      else if(it.kind === "camp") tags = '<span class="tag cat-music">🎻 오케스트라 캠프</span>';
+      else tags = '<span class="tag tag-sug">📌 눈높이 추천 슬롯</span>';
     } else {
       tags = '<span class="tag cat-' + it.cat + '">' + esc(CAT[it.cat] ? CAT[it.cat].n : "") + '</span>';
     }
@@ -1093,6 +1287,32 @@
     var tabBtn = t.closest("[data-tab]");
     if(tabBtn){ setTab(tabBtn.getAttribute("data-tab")); return; }
 
+    if(t.closest("#wkPrev")){ shiftWeek(-7); return; }
+    if(t.closest("#wkNext")){ shiftWeek(7); return; }
+    if(t.closest("#wkToday")){ gotoWeekOf(TODAY); return; }
+    if(t.closest("#calToggle")){
+      CAL_OPEN = !CAL_OPEN;
+      if(CAL_OPEN){ CAL_VIEW = { y: WEEK_START.y, m: WEEK_START.m }; }
+      renderWeekBar(); renderCalendar();
+      return;
+    }
+    if(t.closest("#calPrev")){ setCalMonth(CAL_VIEW.y, CAL_VIEW.m - 1); return; }
+    if(t.closest("#calNext")){ setCalMonth(CAL_VIEW.y, CAL_VIEW.m + 1); return; }
+    var calMonthBtn = t.closest("[data-cal-month]");
+    if(calMonthBtn){
+      var cmp = calMonthBtn.getAttribute("data-cal-month").split("-");
+      CAL_VIEW = { y: +cmp[0], m: +cmp[1] };
+      renderCalendar();
+      return;
+    }
+    var calDateBtn = t.closest("[data-cal-date]");
+    if(calDateBtn){
+      var cdp = calDateBtn.getAttribute("data-cal-date").split("-");
+      CAL_OPEN = false;
+      gotoWeekOf({ y: +cdp[0], m: +cdp[1], d: +cdp[2] });
+      return;
+    }
+
     if(t.closest("#shChk")){
       if(sheetKey) toggleKey(sheetKey);
       return;
@@ -1122,9 +1342,211 @@
     }
   });
 
+  /* ───────── 실시간 현황 카드 · 주간 날짜 바 · 달력 ───────── */
+  function fmtHM(mins){ return pad2(Math.floor(mins / 60)) + ":" + pad2(mins % 60); }
+
+  function dayBlocks(child, dayK){
+    var data = (child === "mj") ? MJ : BC;
+    var out = [];
+    for(var i=0;i<data.length;i++){
+      var it = data[i];
+      if(it.kind) continue;
+      if(it.days.indexOf(dayK) < 0) continue;
+      out.push({ it: it, s: parseMin(it.s), e: parseMin(it.e) });
+    }
+    out.sort(function(a,b){ return a.s - b.s; });
+    return out;
+  }
+
+  function nextBlockText(child, dayK, min, dowIdx){
+    var todayList = dayK ? dayBlocks(child, dayK) : [];
+    for(var i=0;i<todayList.length;i++){
+      if(todayList[i].s > min) return "다음: " + fmtHM(todayList[i].s) + " " + todayList[i].it.title;
+    }
+    for(var off=1; off<=7; off++){
+      var idx = (dowIdx + off) % 7;
+      var dk = (idx >= 1 && idx <= 6) ? DAYS[idx - 1].k : null;
+      if(!dk) continue;
+      var list = dayBlocks(child, dk);
+      if(list.length){
+        var when = (off === 1) ? "내일" : (dayName(dk) + "요일");
+        return "다음: " + when + " " + fmtHM(list[0].s) + " " + list[0].it.title;
+      }
+    }
+    return "";
+  }
+
+  function paintNowCell(child, info){
+    var cell = document.getElementById("now-" + child);
+    if(!cell) return;
+    var tEl = document.getElementById("now-" + child + "-t");
+    var rEl = document.getElementById("now-" + child + "-r");
+    var nEl = document.getElementById("now-" + child + "-n");
+    var dayK = info.dayKey;
+    cell.classList.remove("rest");
+    if(!dayK){
+      cell.classList.add("rest");
+      tEl.textContent = "주말 자유시간";
+      rEl.textContent = "일요일 · 오늘은 일과표가 없어요";
+      nEl.textContent = nextBlockText(child, null, info.min, info.dow);
+      return;
+    }
+    var list = dayBlocks(child, dayK);
+    var active = null;
+    for(var i=0;i<list.length;i++){
+      if(list[i].s <= info.min && info.min < list[i].e){ active = list[i]; break; }
+    }
+    if(active){
+      tEl.textContent = active.it.title;
+      rEl.textContent = active.it.s + "~" + active.it.e + " · " + durationText(active.e - info.min) + " 남음";
+    } else {
+      cell.classList.add("rest");
+      tEl.textContent = "휴식 / 취침 시간";
+      rEl.textContent = "지금은 일정이 없어요";
+    }
+    nEl.textContent = nextBlockText(child, dayK, info.min, info.dow);
+  }
+
+  function updateNow(){
+    var info = kstNow();
+    TODAY = info.date;
+    TODAY_REAL = info.dayKey;
+
+    paintNowCell("mj", info);
+    paintNowCell("bc", info);
+    var stamp = document.getElementById("nowStamp");
+    if(stamp) stamp.textContent = "· " + pad2(info.h) + ":" + pad2(info.mi) + " KST · 1분마다 자동 갱신";
+
+    renderAll();
+    if(sheetKey){
+      var act = document.querySelectorAll('.blk[data-key="' + sheetKey + '"]');
+      for(var i=0;i<act.length;i++) act[i].classList.add("active");
+    }
+  }
+
+  function weekLabel(ws){
+    var a = ws, b = addDays(ws, 5);
+    var head = a.y + "년 " + a.m + "월";
+    var range;
+    if(a.y !== b.y) range = a.y + "." + a.m + "." + a.d + "(" + dn(a) + ")~" + b.y + "." + b.m + "." + b.d + "(" + dn(b) + ")";
+    else range = a.m + "." + a.d + "(" + dn(a) + ")~" + b.m + "." + b.d + "(" + dn(b) + ")";
+    return head + " · " + range;
+  }
+
+  function renderWeekBar(){
+    var el = document.getElementById("wkLabel");
+    if(el){
+      var isThis = sameDay(WEEK_START, weekStartOf(TODAY));
+      el.innerHTML = esc(weekLabel(WEEK_START)) + (isThis ? ' <span class="wb-now">이번 주</span>' : '');
+    }
+    var sp = document.getElementById("weekSpecial");
+    if(sp){
+      var dates = weekDates(WEEK_START), html = "", cls = "week-special";
+      var holDt = null, hasCamp = false, anyIntens = false;
+      for(var i=0;i<dates.length;i++){
+        var dd = dates[i];
+        if(holidayOf(dd)) holDt = dd;
+        if(isCampDate(dd)) hasCamp = true;
+        if(isIntensiveDate(dd)) anyIntens = true;
+      }
+      if(holDt){
+        cls += " holweek";
+        html += '<div>🎌 ' + holDt.m + '/' + holDt.d + '(' + dn(holDt) + ') 신정 공휴일 — 학원·레슨 휴강 · 바이올린 연습도 쉽니다</div>';
+      }
+      if(hasCamp){
+        html += '<div>🎻 1/18~1/22 MJ 오케스트라 캠프 09:30~12:00 — 오전은 캠프로!</div>';
+      }
+      if(!holDt && !hasCamp && anyIntens){
+        html += '<div>🌴 겨울방학 집중 2주 (1/4~1/15) 주간 일과표</div>';
+      }
+      sp.className = cls;
+      sp.innerHTML = html;
+    }
+    var calBtn = document.getElementById("calToggle");
+    if(calBtn){
+      if(CAL_OPEN) calBtn.classList.add("on"); else calBtn.classList.remove("on");
+      calBtn.setAttribute("aria-expanded", CAL_OPEN ? "true" : "false");
+    }
+  }
+
+  function renderCalendar(){
+    var panel = document.getElementById("calPanel");
+    if(!panel) return;
+    panel.hidden = !CAL_OPEN;
+    if(!CAL_OPEN) return;
+
+    var title = document.getElementById("calTitle");
+    if(title) title.textContent = CAL_VIEW.y + "년 " + CAL_VIEW.m + "월";
+
+    var months = document.getElementById("calMonths");
+    if(months){
+      var chips = [{y:2026,m:12,t:"12월"},{y:2027,m:1,t:"1월"},{y:2027,m:2,t:"2월"}];
+      var mh = "";
+      for(var i=0;i<chips.length;i++){
+        var c = chips[i];
+        mh += '<button type="button" class="cal-m' + ((CAL_VIEW.y === c.y && CAL_VIEW.m === c.m) ? " on" : "") + '" data-cal-month="' + c.y + '-' + c.m + '">' + c.t + '</button>';
+      }
+      months.innerHTML = mh;
+    }
+
+    var grid = document.getElementById("calGrid");
+    if(!grid) return;
+    var first = { y: CAL_VIEW.y, m: CAL_VIEW.m, d: 1 };
+    var lead = dowOf(first);                    /* 일요일 시작 */
+    var daysInMonth = new Date(Date.UTC(CAL_VIEW.y, CAL_VIEW.m, 0)).getUTCDate();
+    var selDates = weekDates(WEEK_START);
+    var dows = ["일","월","화","수","목","금","토"];
+    var gh = "";
+    for(var w=0; w<7; w++) gh += '<div class="cal-dow' + (w === 0 ? " sun" : "") + '">' + dows[w] + '</div>';
+    for(var e=0; e<lead; e++) gh += '<div class="cal-d empty"></div>';
+    for(var d=1; d<=daysInMonth; d++){
+      var dt = { y: CAL_VIEW.y, m: CAL_VIEW.m, d: d };
+      var cls = "cal-d";
+      var mark = "";
+      if(isIntensiveDate(dt)){ cls += " intens"; mark = "집중"; }
+      if(isCampDate(dt)){ cls += " camp"; mark = "캠프"; }
+      if(holidayOf(dt)){ cls += " hol"; mark = "신정"; }
+      var inWeek = false;
+      for(var s2=0;s2<selDates.length;s2++){ if(sameDay(dt, selDates[s2])) inWeek = true; }
+      if(inWeek) cls += " inweek";
+      if(sameDay(dt, TODAY)) cls += " today";
+      gh += '<button type="button" class="' + cls + '" data-cal-date="' + dt.y + '-' + dt.m + '-' + dt.d + '" aria-label="' + dt.m + '월 ' + dt.d + '일' + (mark ? ' ' + mark : '') + '">'
+          + '<span class="cd-n">' + dt.d + '</span>'
+          + (mark ? '<span class="cd-mark">' + mark + '</span>' : '')
+          + '</button>';
+    }
+    grid.innerHTML = gh;
+  }
+
+  function shiftWeek(deltaDays){
+    WEEK_START = addDays(WEEK_START, deltaDays);
+    CAL_VIEW = { y: WEEK_START.y, m: WEEK_START.m };
+    renderWeekBar();
+    renderCalendar();
+    renderAll();
+  }
+  function gotoWeekOf(dt){
+    WEEK_START = weekStartOf(dt);
+    CAL_VIEW = { y: dt.y, m: dt.m };
+    renderWeekBar();
+    renderCalendar();
+    renderAll();
+  }
+  function setCalMonth(y, m){
+    if(m < 1){ m = 12; y--; }
+    if(m > 12){ m = 1; y++; }
+    CAL_VIEW = { y: y, m: m };
+    renderCalendar();
+  }
+
   /* ───────── 시작 ───────── */
   renderAll();
   setTab(state.tab);
+  renderWeekBar();
+  renderCalendar();
+  updateNow();
+  setInterval(updateNow, 60000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) updateNow(); });
 })();
 </script>
 <script>
