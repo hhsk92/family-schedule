@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="주간 일과표">
+  <rect width="512" height="512" rx="112" fill="#FCF7EB"/>
+  <rect x="96" y="120" width="320" height="300" rx="48" fill="#FFFDF7" stroke="#2A241C" stroke-width="12"/>
+  <path d="M96 168a48 48 0 0 1 48-48h224a48 48 0 0 1 48 48v42H96z" fill="#6D46F0"/>
+  <line x1="96" y1="210" x2="416" y2="210" stroke="#2A241C" stroke-width="12"/>
+  <rect x="166" y="75" width="30" height="75" rx="15" fill="#2A241C"/>
+  <rect x="316" y="75" width="30" height="75" rx="15" fill="#2A241C"/>
+  <rect x="131" y="240" width="70" height="55" rx="15" fill="#6D46F0"/>
+  <rect x="221" y="240" width="70" height="55" rx="15" fill="#0284C7"/>
+  <rect x="311" y="240" width="70" height="55" rx="15" fill="#FFD65C"/>
+  <rect x="131" y="320" width="70" height="55" rx="15" fill="#2F8F5B"/>
+  <rect x="221" y="320" width="70" height="55" rx="15" fill="#C74A72"/>
+  <rect x="311" y="320" width="70" height="55" rx="15" fill="#C07213"/>
+</svg>
