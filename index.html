@@ -580,6 +580,7 @@
       <span class="badge">📅 2027. 1. 4(월) ~ 1. 15(금)</span>
       <span class="badge">🎻 1/18~22 MJ 오케스트라 캠프 09:30~12:00</span>
       <span class="badge warn">🏊 1월부터 수영(화·목 18:00) 빠진 것으로 보고 짰어요</span>
+      <span class="badge warn">❌ 오전 방과후 폐강 — MJ 역사 3~4교시만 · 스쿨버스 없음</span>
     </div>
   </header>
 
@@ -679,8 +680,12 @@
 
   <div class="alerts">
     <div class="alert">
-      <p class="alert-t">🚗 12:10 MJ 역사 개별 픽업 (월~금)</p>
-      <p class="alert-n">4교시라 하교 버스 없음 · 12:02 집 출발, 집↔학교 차 8분</p>
+      <p class="alert-t">❌ 겨울방학 오전 방과후 폐강</p>
+      <p class="alert-n">영어·음악줄넘기·창의요리B·클레이 폐강 — MJ 역사 3~4교시(10:40~12:10)만 유지 · 스쿨버스 없음</p>
+    </div>
+    <div class="alert">
+      <p class="alert-t">🚗 10:40 MJ 등교 · 12:10 개별 하교 (월~금)</p>
+      <p class="alert-n">역사 3~4교시 · 스쿨버스 없음 · 12:02 집 출발, 집↔학교 차 8분</p>
     </div>
     <div class="alert acad">
       <p class="alert-t">🚗 수학 학원 출발 화·목 18:30 / 금 20:00</p>
@@ -688,7 +693,7 @@
     </div>
     <div class="alert music">
       <p class="alert-t">🎻 첼로 오전 시간 상의 후 변경 예정</p>
-      <p class="alert-n">화·금 오전 10:00~11:00 또는 10:30~11:30 후보</p>
+      <p class="alert-n">월~금 오전 10:00~11:00 또는 10:30~11:30 후보</p>
     </div>
   </div>
 
@@ -771,9 +776,9 @@
 
   /* ───────── MJ (4학년) · 겨울방학 (2027-01-04~) ───────── */
   var MJ_VAC = [
-    {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사 · 등교 준비", note:"8:45까지 나갈 준비", meta:["월~금"]},
-    {id:"eng", s:"09:00", e:"11:20", days:WEEK, cat:"school", title:"영어 방과후 · Different Countries", note:"3교시(11:20) 종료", meta:["학교"]},
-    {id:"hist", s:"11:30", e:"12:10", days:WEEK, cat:"school", title:"역사 4교시", note:"4교시라 하교 버스가 없어요 → 개별 픽업", meta:["학교"]},
+    {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사 · 등교 준비", note:"등교 10:40 — 여유로운 아침 · 10:30 집 출발", meta:["월~금"]},
+    {id:"mfree", s:"08:45", e:"10:40", days:WEEK, cat:"free", title:"오전 자유 · 독서", note:"영어 방과후 폐강으로 오전이 비었어요 · 10:30 집 출발 → 10:40 등교 (차 8분)"},
+    {id:"hist", s:"10:40", e:"12:10", days:WEEK, cat:"school", title:"역사 3~4교시", note:"10:40 등교 · 12:10 개별 하교 (스쿨버스 없음)", meta:["학교","월~금"]},
     {id:"pickup", s:"12:10", e:"12:20", days:WEEK, cat:"ride", title:"개별 픽업 · 집으로", note:"12:02 집 출발 → 12:10 학교 (차 8분)", meta:["엄마 픽업"]},
     {id:"lunch", s:"12:20", e:"13:10", days:WEEK, cat:"meal", title:"점심 식사 & 휴식"},
     {id:"vprac", s:"13:10", e:"14:00", days:WEEK.concat(["sat"]), cat:"music", title:"바이올린 연습", meta:["매일"]},
@@ -815,11 +820,8 @@
   /* ───────── BC (2학년) · 겨울방학 (2027-01-04~) ───────── */
   var BC_VAC = [
     {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사",
-      noteByDay:{tue:"화·금은 등교가 없어 여유롭게", fri:"화·금은 등교가 없어 여유롭게"}},
-    {id:"jump", s:"09:00", e:"11:20", days:["mon","wed"], cat:"school", title:"음악줄넘기 방과후", meta:["학교","월·수"]},
-    {id:"cook", s:"09:00", e:"11:20", days:["thu"], cat:"school", title:"창의요리B 방과후", note:"11:20 끝나면 스쿨버스", meta:["학교","목"]},
-    {id:"mfree", s:"09:00", e:"11:20", days:["tue","fri"], cat:"free", title:"오전 자유 · 독서", note:"🎻 첼로 오전 이동 후보 시간 (10:00~11:00 또는 10:30~11:30)"},
-    {id:"bus", s:"11:20", e:"11:35", days:["mon","wed","thu"], cat:"ride", title:"스쿨버스 하교 · 집", meta:["3교시 종료 후"]},
+      note:"겨울방학 오전 방과후 폐강으로 등교 없음 — 여유롭게"},
+    {id:"mfree", s:"09:00", e:"11:20", days:WEEK, cat:"free", title:"오전 자유 · 독서", note:"🎻 첼로 오전 이동 후보 시간 (10:00~11:00 또는 10:30~11:30)"},
     {id:"lunch", s:"12:00", e:"13:10", days:WEEK, cat:"meal", title:"점심 식사 & 휴식"},
     {id:"cprac", s:"13:10", e:"14:00", days:WEEK.concat(["sat"]), cat:"music", title:"첼로 연습", meta:["매일"]},
     {id:"study", s:"14:00", e:"15:30", days:WEEK, cat:"study", title:"숙제 · 공부 타임",
@@ -1602,6 +1604,7 @@
         h += '<span class="badge">📅 2027. 1. 4(월) ~ 1. 15(금) · 겨울방학 집중 2주</span>';
         h += '<span class="badge">🎻 1/18~22 ' + N_MJ + ' 오케스트라 캠프 09:30~12:00</span>';
         h += '<span class="badge warn">🏊 1월부터 수영(화·목 18:00) 빠진 것으로 보고 짰어요</span>';
+        h += '<span class="badge warn">❌ 오전 방과후 폐강 — ' + N_MJ + ' 역사 3~4교시만 · 스쿨버스 없음</span>';
       }
       badges.innerHTML = h;
     }
@@ -1666,6 +1669,7 @@
         html += '<div>🏫 학기 중 일정 · 겨울방학 시간표는 1/4(월)부터 적용</div>';
       } else if(!holDt && !hasCamp && anyIntens){
         html += '<div>🌴 겨울방학 집중 2주 (1/4~1/15) 주간 일과표</div>';
+        html += '<div>❌ 오전 방과후(영어·음악줄넘기·창의요리B·클레이) 폐강 — ' + N_MJ + ' 역사 3~4교시(10:40~12:10)만 · 스쿨버스 없음</div>';
       }
       sp.className = cls;
       sp.innerHTML = html;
