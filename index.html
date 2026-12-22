@@ -34,12 +34,12 @@
     --bc-line:#A6DDF4;
     --c-school:#2F8F5B;
     --c-school-bg:#E6F5EC;
-    --c-academy:#C07213;
-    --c-academy-bg:#FCEDDB;
+    --c-academy:#0D6E66;/* 민트·틸 — 방과후·학원·레슨·캠프 */
+    --c-academy-bg:#E6F7F5;
     --c-study:#2F6FCF;
     --c-study-bg:#E5EFFC;
-    --c-music:#C07213;/* 악기 연습·캠프도 방과후·학원·레슨과 같은 색으로 통일 */
-    --c-music-bg:#FCEDDB;
+    --c-music:#2F6FCF;/* 악기 연습은 숙제·공부·독서·자유와 같은 파랑 */
+    --c-music-bg:#E5EFFC;
     --c-meal:#8A7550;
     --c-meal-bg:#F3ECDE;
     --c-ride:#C2413C;
@@ -74,12 +74,12 @@
       --bc-line:#1F4C61;
       --c-school:#67C795;
       --c-school-bg:#122C20;
-      --c-academy:#E8A85C;
-      --c-academy-bg:#33240F;
+      --c-academy:#5EEAD4;
+      --c-academy-bg:#102A28;
       --c-study:#86B4F5;
       --c-study-bg:#122239;
-      --c-music:#E8A85C;
-      --c-music-bg:#33240F;
+      --c-music:#86B4F5;
+      --c-music-bg:#122239;
       --c-meal:#C9B48B;
       --c-meal-bg:#2A2418;
       --c-ride:#F1928C;
@@ -459,7 +459,7 @@
   .week-tools{display:flex;gap:5px;justify-content:flex-end;margin:5px 0 0}
   .week-special{margin:6px 0 0;padding:7px 10px;border-radius:11px;background:var(--mj-soft);border:1px dashed var(--mj-line);font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.45}
   .week-special:empty{display:none}
-  .week-special.campweek{background:var(--c-music-bg);border-color:var(--c-music)}
+  .week-special.campweek{background:var(--c-academy-bg);border-color:var(--c-academy)}
   .week-special.holweek{background:var(--c-ride-bg);border-color:var(--c-ride)}
   .week-special.fesweek{background:var(--c-study-bg);border-color:var(--c-study)}
   .cal-panel{margin:6px 0 0;padding:10px 10px 8px;background:var(--card);border:1px solid var(--line-strong);border-radius:14px;box-shadow:var(--shadow)}
@@ -477,8 +477,8 @@
   .cal-d .cd-mark{display:block;font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;line-height:1.15;margin-top:1px}
   .cal-d.intens{background:var(--mj-soft)}
   .cal-d.intens .cd-mark{color:var(--mj)}
-  .cal-d.camp{background:var(--c-music-bg)}
-  .cal-d.camp .cd-mark{color:var(--c-music)}
+  .cal-d.camp{background:var(--c-academy-bg)}
+  .cal-d.camp .cd-mark{color:var(--c-academy)}
   .cal-d.hol{background:var(--c-ride-bg)}
   .cal-d.hol .cd-mark{color:var(--c-ride)}
   .cal-d.fes{background:var(--c-study-bg)}
@@ -492,7 +492,7 @@
   .dh-d{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;font-weight:700;color:var(--ink-soft);line-height:1.15;white-space:nowrap}
   .dh-d.today-d{color:var(--accent)}
   .dh-d.hol-d{color:var(--c-ride)}
-  .dh-camp{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-music);background:var(--c-music-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
+  .dh-camp{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-academy);background:var(--c-academy-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
   .dh-fes{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-study);background:var(--c-study-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
   .tt-table thead th{height:auto;min-height:54px;padding:4px 3px 3px}
   .tt-table.duo thead th{height:auto;min-height:66px}
@@ -503,9 +503,9 @@
   .now-tag{position:absolute;right:2px;top:-8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8px;font-weight:700;line-height:14px;padding:0 4px;border-radius:4px;background:var(--now);color:#fff;white-space:nowrap}
 
   /* ── 오케스트라 캠프 오버레이 ── */
-  .blk.ovl.camp{background:var(--c-music-bg);background:color-mix(in srgb, var(--c-music-bg) 80%, transparent);border:1.5px solid var(--c-music);border-left:1.5px solid var(--c-music)}
-  .blk.ovl.camp .b-olabel{color:var(--c-music)}
-  .blk.ovl.camp .b-title{color:var(--c-music)}
+  .blk.ovl.camp{background:var(--c-academy-bg);background:color-mix(in srgb, var(--c-academy-bg) 80%, transparent);border:1.5px solid var(--c-academy);border-left:1.5px solid var(--c-academy)}
+  .blk.ovl.camp .b-olabel{color:var(--c-academy)}
+  .blk.ovl.camp .b-title{color:var(--c-academy)}
 
   .foot{font-size:10.5px;color:var(--ink-faint);text-align:center;margin:18px 0 0;line-height:1.6}
 
@@ -633,7 +633,7 @@
       <div class="cal-legend">
         <span><i style="background:var(--paper-2);border:1px solid var(--line-strong)"></i>학기 중 (~1/3)</span>
         <span><i style="background:var(--mj-soft);border:1px solid var(--mj-line)"></i>겨울방학 집중 2주 (1/4~1/15)</span>
-        <span><i style="background:var(--c-music-bg);border:1px solid var(--c-music)"></i>오케스트라 캠프 (1/18~1/22)</span>
+        <span><i style="background:var(--c-academy-bg);border:1px solid var(--c-academy)"></i>오케스트라 캠프 (1/18~1/22)</span>
         <span><i style="background:var(--c-ride-bg);border:1px solid var(--c-ride)"></i>신정 공휴일 (1/1)</span>
         <span><i style="background:var(--c-study-bg);border:1px solid var(--c-study)"></i>겨울방학식 (12/30)</span>
         <span><i style="background:var(--card);border:2px solid var(--ink)"></i>오늘</span>
@@ -696,11 +696,11 @@
     </div>
     <div class="alert">
       <p class="alert-t">🏊 MJ 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00</p>
-      <p class="alert-n">셔틀 미정차 · 1/5(화) 겹침 주의 · 1/22(금) 공개수업 예정 · 수영 끝난 뒤 숙제 타임은 15:00~15:30</p>
+      <p class="alert-n">왕복 라이드 13:30~14:00 · 15:00~15:30 (각 30분) · 셔틀 미정차 · 1/5(화) 겹침 주의 · 1/22(금) 공개수업 예정 · 숙제 타임은 15:30~16:00</p>
     </div>
     <div class="alert acad">
       <p class="alert-t">🚗 수학 학원 출발 화·목 18:30 / 금 20:00</p>
-      <p class="alert-n">집 → 학원 차 21분 · 22:00 하원 픽업 (귀가 22:25)</p>
+      <p class="alert-n">왕복 라이드 각 30분 — 출발 화·목 18:30~19:00 / 금 20:00~20:30 · 귀가 22:00~22:30</p>
     </div>
     <div class="alert music">
       <p class="alert-t">🎻 첼로 오전 시간 상의 후 변경 예정</p>
@@ -733,8 +733,8 @@
       </li>
       <li class="opt">
         <span class="rank">대안</span>
-        <b>15:00~16:00 (수영 끝난 뒤)</b>
-        평일 14:00~15:00은 MJ 수영특강(클래스윔) 시간이라 낮 시간대는 비어 있지 않아요. 수영 끝나고 돌아오면 15:30 AR 독서 전까지 시간이 짧아요.
+        <b>16:30~17:30 (수영·숙제 끝난 뒤)</b>
+        평일 13:30~15:30은 MJ 수영특강 왕복 라이드, 15:30~16:30은 숙제·AR 독서라 그 전 낮 시간대는 비어 있지 않아요. 16:30 이후는 월·화·목이 자유 시간이에요(수·금은 16:30 바이올린 레슨).
       </li>
       <li class="opt avoid">
         <span class="rank">피할 시간</span>
@@ -774,8 +774,8 @@
   ];
   var CAT = {
     school:  {n:"학교 수업"},
-    academy: {n:"방과후·학원·레슨", legendN:"방과후·학원·레슨·악기 연습"},
-    study:   {n:"숙제·공부"},
+    academy: {n:"방과후·학원·레슨"},
+    study:   {n:"숙제·공부", legendN:"숙제·공부·악기 연습"},
     music:   {n:"악기 연습", noLegend:true},
     meal:    {n:"식사·휴식"},
     ride:    {n:"라이드·이동", c:"move"},
@@ -791,10 +791,13 @@
     {id:"mfree", s:"08:45", e:"10:40", days:WEEK, cat:"free", title:"오전 자유 · 독서", note:"영어 방과후 폐강으로 오전이 비었어요 · 10:30 집 출발 → 10:40 등교 (차 8분)"},
     {id:"hist", s:"10:40", e:"12:10", days:WEEK, cat:"academy", title:"역사 3~4교시", note:"10:40 등교 · 12:10 개별 하교 (스쿨버스 없음)", meta:["학교","월~금"]},
     {id:"pickup", s:"12:10", e:"12:20", days:WEEK, cat:"ride", title:"개별 픽업 · 집으로", note:"12:02 집 출발 → 12:10 학교 (차 8분)", meta:["엄마 픽업"]},
-    {id:"lunch", s:"12:20", e:"13:10", days:WEEK, cat:"meal", title:"점심 식사 & 휴식"},
-    {id:"vprac", s:"13:10", e:"14:00", days:WEEK.concat(["sat"]), cat:"music", title:"바이올린 연습", meta:["매일"]},
+    {id:"lunch", s:"12:20", e:"12:50", days:WEEK, cat:"meal", title:"점심 식사 & 휴식", note:"12:50 바이올린 연습 시작"},
+    {id:"vprac", s:"12:50", e:"13:30", days:WEEK, cat:"music", title:"바이올린 연습", meta:["평일"]},
+    {id:"sat_vprac", s:"13:10", e:"14:00", days:["sat"], cat:"music", title:"바이올린 연습", meta:["토"]},
+    {id:"swimout", s:"13:30", e:"14:00", days:WEEK, cat:"ride", title:"🏊 수영 출발 · 라이드", note:"집 → 클래스윔 · 라이드 30분", meta:["평일","왕복 라이드"]},
     {id:"swim", s:"14:00", e:"15:00", days:WEEK, cat:"academy", title:"🏊 MJ 수영특강 (클래스윔)", note:"셔틀 미정차 · 1/5 겹침 · 1/22 공개수업", meta:["1/4~1/22 평일","셔틀 미정차"]},
-    {id:"study", s:"15:00", e:"15:30", days:WEEK, cat:"study", title:"숙제 · 공부 타임",
+    {id:"swimback", s:"15:00", e:"15:30", days:WEEK, cat:"ride", title:"🏊 수영 귀가 · 라이드", note:"클래스윔 → 집 · 라이드 30분", meta:["평일","왕복 라이드"]},
+    {id:"study", s:"15:30", e:"16:00", days:WEEK, cat:"study", title:"숙제 · 공부 타임",
       noteByDay:{
         mon:"눈높이 + 수학 학원 숙제 + 토피아 숙제",
         tue:"수학 학원 예습·복습 + 5학년 원리셈",
@@ -802,7 +805,7 @@
         thu:"수학 학원 예습·복습 + 5학년 원리셈",
         fri:"토피아 숙제(단어·섀도잉·작문) + 5학년 원리셈"
       }},
-    {id:"ar", s:"15:30", e:"16:30", days:WEEK, cat:"free", title:"AR 영어독서 (myON 15분+) & 자유",
+    {id:"ar", s:"16:00", e:"16:30", days:WEEK, cat:"free", title:"AR 영어독서 (myON 15분+) & 자유",
       noteByDay:{wed:"16:20 마무리 → 16:25 바이올린 이동", fri:"16:20 마무리 → 16:25 바이올린 이동"}},
     {id:"free_mon", s:"16:30", e:"17:30", days:["mon"], cat:"free", title:"자유시간 (바이올린 레슨 없는 날)"},
     {id:"free_tt", s:"16:30", e:"17:40", days:["tue","thu"], cat:"free", title:"자유 · 간식"},
@@ -813,13 +816,13 @@
     {id:"dinner1", s:"19:20", e:"20:10", days:["mon","wed"], cat:"meal", title:"가족 저녁 식사"},
     {id:"free1", s:"20:10", e:"21:30", days:["mon","wed"], cat:"free", title:"자유 · 독서 · 취침 준비"},
     {id:"dinner2", s:"17:40", e:"18:20", days:["tue","thu"], cat:"meal", title:"이른 저녁 식사", note:"18:20 마무리 → 18:30 출발"},
-    {id:"rideout2", s:"18:30", e:"19:00", days:["tue","thu"], cat:"ride", title:"수학 학원 출발", note:"집 → 학원 차 21분", meta:["화·목 18:30"]},
+    {id:"rideout2", s:"18:30", e:"19:00", days:["tue","thu"], cat:"ride", title:"수학 학원 출발 · 라이드", note:"집 → 학원 차 21분 · 라이드 30분 확보", meta:["화·목 18:30"]},
     {id:"math2", s:"19:00", e:"22:00", days:["tue","thu"], cat:"academy", title:"수학 학원", note:"셔틀 없음", meta:["화·목"]},
-    {id:"ridein2", s:"22:00", e:"22:25", days:["tue","thu"], cat:"ride", title:"하원 픽업 · 귀가", note:"학원 → 집 차 21분", meta:["22:25 귀가"]},
+    {id:"ridein2", s:"22:00", e:"22:30", days:["tue","thu"], cat:"ride", title:"수학 학원 귀가 · 라이드", note:"학원 → 집 차 21분 · 라이드 30분 확보", meta:["22:30 귀가"]},
     {id:"dinner3", s:"19:20", e:"19:55", days:["fri"], cat:"meal", title:"저녁 식사 (간단히)", note:"토피아 19:15 끝 → 바로 저녁 → 20:00 출발"},
-    {id:"rideout3", s:"20:00", e:"20:30", days:["fri"], cat:"ride", title:"수학 학원 출발", note:"집 → 학원 차 21분", meta:["금 20:00"]},
+    {id:"rideout3", s:"20:00", e:"20:30", days:["fri"], cat:"ride", title:"수학 학원 출발 · 라이드", note:"집 → 학원 차 21분 · 라이드 30분 확보", meta:["금 20:00"]},
     {id:"math3", s:"20:30", e:"22:00", days:["fri"], cat:"academy", title:"수학 학원", meta:["금"]},
-    {id:"ridein3", s:"22:00", e:"22:25", days:["fri"], cat:"ride", title:"하원 픽업 · 귀가", note:"학원 → 집 차 21분", meta:["22:25 귀가"]},
+    {id:"ridein3", s:"22:00", e:"22:30", days:["fri"], cat:"ride", title:"수학 학원 귀가 · 라이드", note:"학원 → 집 차 21분 · 라이드 30분 확보", meta:["22:30 귀가"]},
     {id:"sat_wake", s:"09:30", e:"10:00", days:["sat"], cat:"meal", title:"늦잠 · 아침"},
     {id:"sat_ar", s:"10:00", e:"11:00", days:["sat"], cat:"free", title:"AR 영어독서 (myON)"},
     {id:"sat_lunch", s:"12:00", e:"13:10", days:["sat"], cat:"meal", title:"점심 식사"},
@@ -1376,7 +1379,7 @@
     var tags = "";
     if(isKind){
       if(it.kind === "warn") tags = '<span class="tag tag-warn">⚠️ 겹침 · 피할 시간</span>';
-      else if(it.kind === "camp") tags = '<span class="tag cat-music">🎻 오케스트라 캠프</span>';
+      else if(it.kind === "camp") tags = '<span class="tag cat-academy">🎻 오케스트라 캠프</span>';
       else tags = '<span class="tag tag-sug">📌 눈높이 추천 슬롯</span>';
     } else {
       tags = '<span class="tag cat-' + it.cat + '">' + esc(CAT[it.cat] ? CAT[it.cat].n : "") + '</span>';
@@ -1682,7 +1685,7 @@
         html += '<div>🎻 1/18~1/22 ' + N_MJ + ' 오케스트라 캠프 09:30~12:00 — 오전은 캠프로!</div>';
       }
       if(hasSwim && vmode === "vac" && !holDt){
-        html += '<div>🏊 ' + N_MJ + ' 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00 — 셔틀 미정차 · 1/5 겹침 · 1/22 공개수업</div>';
+        html += '<div>🏊 ' + N_MJ + ' 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00 — 왕복 라이드 13:30~14:00 · 15:00~15:30 · 셔틀 미정차 · 1/5 겹침 · 1/22 공개수업</div>';
       }
       if(vmode === "sem"){
         if(!holDt) cls += " semweek";
