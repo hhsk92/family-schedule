@@ -579,6 +579,7 @@
     <div class="badges" id="heroBadges">
       <span class="badge">📅 2027. 1. 4(월) ~ 1. 15(금)</span>
       <span class="badge">🎻 1/18~22 MJ 오케스트라 캠프 09:30~12:00</span>
+      <span class="badge">🏊 MJ 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00</span>
       <span class="badge warn">🏊 1월부터 수영(화·목 18:00) 빠진 것으로 보고 짰어요</span>
       <span class="badge warn">❌ 오전 방과후 폐강 — MJ 역사 3~4교시만 · 스쿨버스 없음</span>
     </div>
@@ -687,6 +688,10 @@
       <p class="alert-t">🚗 10:40 MJ 등교 · 12:10 개별 하교 (월~금)</p>
       <p class="alert-n">역사 3~4교시 · 스쿨버스 없음 · 12:02 집 출발, 집↔학교 차 8분</p>
     </div>
+    <div class="alert">
+      <p class="alert-t">🏊 MJ 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00</p>
+      <p class="alert-n">셔틀 미정차 · 1/5(화) 겹침 주의 · 1/22(금) 공개수업 예정 · 수영 끝난 뒤 숙제 타임은 15:00~15:30</p>
+    </div>
     <div class="alert acad">
       <p class="alert-t">🚗 수학 학원 출발 화·목 18:30 / 금 20:00</p>
       <p class="alert-n">집 → 학원 차 21분 · 22:00 하원 픽업 (귀가 22:25)</p>
@@ -722,13 +727,13 @@
       </li>
       <li class="opt">
         <span class="rank">대안</span>
-        <b>14:30~16:00 (낮 시간)</b>
-        숙제 타임 뒤·AR 독서 앞이라 좋지만, MJ 악기 연습(13:10~14:00)이 끝나자마자라 쉬는 시간이 짧아요.
+        <b>15:00~16:00 (수영 끝난 뒤)</b>
+        평일 14:00~15:00은 MJ 수영특강(클래스윔) 시간이라 낮 시간대는 비어 있지 않아요. 수영 끝나고 돌아오면 15:30 AR 독서 전까지 시간이 짧아요.
       </li>
       <li class="opt avoid">
         <span class="rank">피할 시간</span>
         <b>17:30~19:30 · 화·목 18:30 이후 · 금 20:00 이후</b>
-        토피아·수학 학원 라이드와 겹칩니다. 목요일 15:30~16:20도 BC 첼로 레슨(16:30)과 붙어 빠듯해요.
+        토피아·수학 학원 라이드와 겹칩니다. 평일 14:00~15:00 수영특강, 목요일 15:30~16:20도 BC 첼로 레슨(16:30)과 붙어 빠듯해요.
       </li>
     </ol>
   </section>
@@ -782,7 +787,8 @@
     {id:"pickup", s:"12:10", e:"12:20", days:WEEK, cat:"ride", title:"개별 픽업 · 집으로", note:"12:02 집 출발 → 12:10 학교 (차 8분)", meta:["엄마 픽업"]},
     {id:"lunch", s:"12:20", e:"13:10", days:WEEK, cat:"meal", title:"점심 식사 & 휴식"},
     {id:"vprac", s:"13:10", e:"14:00", days:WEEK.concat(["sat"]), cat:"music", title:"바이올린 연습", meta:["매일"]},
-    {id:"study", s:"14:00", e:"15:30", days:WEEK, cat:"study", title:"숙제 · 공부 타임",
+    {id:"swim", s:"14:00", e:"15:00", days:WEEK, cat:"academy", title:"🏊 MJ 수영특강 (클래스윔)", note:"셔틀 미정차 · 1/5 겹침 · 1/22 공개수업", meta:["1/4~1/22 평일","셔틀 미정차"]},
+    {id:"study", s:"15:00", e:"15:30", days:WEEK, cat:"study", title:"숙제 · 공부 타임",
       noteByDay:{
         mon:"눈높이 + 수학 학원 숙제 + 토피아 숙제",
         tue:"수학 학원 예습·복습 + 5학년 원리셈",
@@ -1005,6 +1011,7 @@
   function dn(dt){ return ["일","월","화","수","목","금","토"][dowOf(dt)]; }
   function isIntensiveDate(dt){ return dt.y === 2027 && dt.m === 1 && dt.d >= 4 && dt.d <= 15; }
   function isCampDate(dt){ return dt.y === 2027 && dt.m === 1 && dt.d >= 18 && dt.d <= 22; }
+  function isSwimDate(dt){ var dw = dowOf(dt); return dt.y === 2027 && dt.m === 1 && dt.d >= 4 && dt.d <= 22 && dw >= 1 && dw <= 5; }
   function holidayOf(dt){ return (dt.m === 1 && dt.d === 1) ? "신정" : null; }
 
   /* ── 학기 중(~2027-01-03) / 겨울방학(2027-01-04~) 구간 판정 ── */
@@ -1603,6 +1610,7 @@
       } else {
         h += '<span class="badge">📅 2027. 1. 4(월) ~ 1. 15(금) · 겨울방학 집중 2주</span>';
         h += '<span class="badge">🎻 1/18~22 ' + N_MJ + ' 오케스트라 캠프 09:30~12:00</span>';
+        h += '<span class="badge">🏊 ' + N_MJ + ' 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00</span>';
         h += '<span class="badge warn">🏊 1월부터 수영(화·목 18:00) 빠진 것으로 보고 짰어요</span>';
         h += '<span class="badge warn">❌ 오전 방과후 폐강 — ' + N_MJ + ' 역사 3~4교시만 · 스쿨버스 없음</span>';
       }
@@ -1643,12 +1651,13 @@
     var sp = document.getElementById("weekSpecial");
     if(sp){
       var dates = weekDates(WEEK_START), html = "", cls = "week-special";
-      var holDt = null, hasCamp = false, anyIntens = false, fesDt = null;
+      var holDt = null, hasCamp = false, hasSwim = false, anyIntens = false, fesDt = null;
       for(var i=0;i<dates.length;i++){
         var dd = dates[i];
         if(holidayOf(dd)) holDt = dd;
         if(isWinterBreakDay(dd)) fesDt = dd;
         if(isCampDate(dd)) hasCamp = true;
+        if(isSwimDate(dd)) hasSwim = true;
         if(isIntensiveDate(dd)) anyIntens = true;
       }
       var vmode = modeOf(WEEK_START);
@@ -1663,6 +1672,9 @@
       if(hasCamp){
         cls += " campweek";
         html += '<div>🎻 1/18~1/22 ' + N_MJ + ' 오케스트라 캠프 09:30~12:00 — 오전은 캠프로!</div>';
+      }
+      if(hasSwim && vmode === "vac" && !holDt){
+        html += '<div>🏊 ' + N_MJ + ' 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00 — 셔틀 미정차 · 1/5 겹침 · 1/22 공개수업</div>';
       }
       if(vmode === "sem"){
         if(!holDt) cls += " semweek";
