@@ -683,7 +683,7 @@
     </section>
   </main>
 
-  <button type="button" class="vac-toggle" id="vacToggle" aria-expanded="false" hidden>❄️ 1/4(월) 방학부터 적용되는 안내 (역사·캠프 라이드·수학 학원·눈높이) ▾</button>
+  <button type="button" class="vac-toggle" id="vacToggle" aria-expanded="false" hidden>❄️ 1/4(월) 방학부터 적용되는 안내 (역사·캠프 라이드·눈높이) ▾</button>
 
   <div class="alerts">
     <div class="alert">
@@ -703,10 +703,6 @@
       <p class="alert-n">캠프 왕복 라이드 각 30분 — 출발 09:00~09:30 · 귀가 12:00~12:30 · 캠프 주 오전은 역사 대신 캠프</p>
     </div>
     <div class="alert acad">
-      <p class="alert-t">🚗 수학 학원 출발 화·목 18:30 / 금 20:00</p>
-      <p class="alert-n">왕복 라이드 각 30분 — 출발 화·목 18:30~19:00 / 금 20:00~20:30 · 귀가 22:00~22:30</p>
-    </div>
-    <div class="alert acad">
       <p class="alert-t">🎻 첼로 오전 시간 상의 후 변경 예정</p>
       <p class="alert-n">월~금 오전 10:00~11:00 또는 10:30~11:30 후보</p>
     </div>
@@ -718,17 +714,17 @@
       <span class="reco-k">📌 눈높이 조정 추천</span>
       <span class="reco-badge">화 16:00~17:00 추천</span>
       <span class="reco-badge">월 16:00~17:00 추천</span>
-      <span class="reco-note">기존 화 19:00은 수학 학원 라이드와 겹쳐요</span>
+      <span class="reco-note">기존 화 19:00~20:00도 이제 비어 있어요</span>
     </div>
     <p class="panel-lead">
-      지금은 <b>화요일 19:00</b>인데 MJ가 <b>수학 학원(19:00~22:00)</b> 라이드와 겹쳐요.
-      1월부터 수영(화·목 18:00)이 빠져서 <b>화요일 오후 4시</b>가 제일 깔끔해요.
+      지금은 <b>화요일 19:00</b>인데, 1월부터 <b>화요일 저녁이 비어</b> 그 시간 그대로도 할 수 있어요.
+      1월부터 수영(화·목 18:00)도 빠져서 두 아이 모두 집에 있는 <b>화요일 오후 4시</b>가 저녁 전에 끝나 제일 깔끔해요.
     </p>
     <ol class="opts">
       <li class="opt best">
         <span class="rank">1순위 · 가장 좋아요</span>
         <b>화요일 16:00~17:00</b>
-        BC 17:30 토피아, MJ 17:40 이른 저녁 → 18:30 출발 전에 딱 끝나요. 두 아이 모두 집에 있는 시간이고, 수영이 빠진 18:00 자리도 비어요.
+        BC 17:30 토피아, MJ 17:40 이른 저녁 → 저녁 전에 딱 끝나요. 두 아이 모두 집에 있는 시간이고, 수영이 빠진 18:00 자리도 비어요.
       </li>
       <li class="opt">
         <span class="rank">2순위</span>
@@ -742,8 +738,8 @@
       </li>
       <li class="opt avoid">
         <span class="rank">피할 시간</span>
-        <b>17:30~19:30 · 화·목 18:30 이후 · 금 20:00 이후</b>
-        토피아·수학 학원 라이드와 겹칩니다. 평일 14:00~15:00 수영특강, 목요일 15:30~16:20도 BC 첼로 레슨(16:30)과 붙어 빠듯해요.
+        <b>17:30~19:30</b>
+        토피아·저녁 시간과 겹칩니다. 평일 14:00~15:00 수영특강, 목요일 16:30 BC 첼로 레슨 전도 여유가 짧아요.
       </li>
     </ol>
   </section>
@@ -804,10 +800,10 @@
     {id:"swimback", s:"15:00", e:"15:30", days:WEEK, cat:"ride", title:"🏊 수영 귀가 · 라이드", note:"클래스윔 → 집 · 라이드 30분", meta:["평일","왕복 라이드"]},
     {id:"study", s:"15:30", e:"16:00", days:WEEK, cat:"study", title:"숙제 · 공부 타임",
       noteByDay:{
-        mon:"눈높이 + 수학 학원 숙제 + 토피아 숙제",
-        tue:"수학 학원 예습·복습 + 5학년 원리셈",
+        mon:"눈높이 + 토피아 숙제",
+        tue:"5학년 원리셈",
         wed:"토피아 숙제(단어·섀도잉·작문) + 5학년 원리셈",
-        thu:"수학 학원 예습·복습 + 5학년 원리셈",
+        thu:"5학년 원리셈",
         fri:"토피아 숙제(단어·섀도잉·작문) + 5학년 원리셈"
       }},
     {id:"ar", s:"16:00", e:"16:30", days:["mon","tue","thu"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유"},
@@ -821,21 +817,16 @@
     {id:"topia_wf", s:"17:35", e:"19:15", days:["wed","fri"], cat:"academy", title:"토피아 LIVE", note:"바이올린 레슨 끝 → 도보 5분 귀가 → 17:35 접속 (5분 늦게)", meta:["기기 2대","17:35 접속"]},
     {id:"dinner1", s:"19:20", e:"20:10", days:["mon","wed"], cat:"meal", title:"가족 저녁 식사"},
     {id:"free1", s:"20:10", e:"21:30", days:["mon","wed"], cat:"free", title:"자유 · 독서 · 취침 준비"},
-    {id:"dinner2", s:"17:40", e:"18:20", days:["tue","thu"], cat:"meal", title:"이른 저녁 식사", note:"18:20 마무리 → 18:30 출발"},
-    {id:"rideout2", s:"18:30", e:"19:00", days:["tue","thu"], cat:"ride", title:"수학 학원 출발 · 라이드", note:"집 → 학원 차 21분 · 라이드 30분 확보", meta:["화·목 18:30"]},
-    {id:"math2", s:"19:00", e:"22:00", days:["tue","thu"], cat:"academy", title:"수학 학원", note:"셔틀 없음", meta:["화·목"]},
-    {id:"ridein2", s:"22:00", e:"22:30", days:["tue","thu"], cat:"ride", title:"수학 학원 귀가 · 라이드", note:"학원 → 집 차 21분 · 라이드 30분 확보", meta:["22:30 귀가"]},
-    {id:"dinner3", s:"19:20", e:"19:55", days:["fri"], cat:"meal", title:"저녁 식사 (간단히)", note:"토피아 19:15 끝 → 바로 저녁 → 20:00 출발"},
-    {id:"rideout3", s:"20:00", e:"20:30", days:["fri"], cat:"ride", title:"수학 학원 출발 · 라이드", note:"집 → 학원 차 21분 · 라이드 30분 확보", meta:["금 20:00"]},
-    {id:"math3", s:"20:30", e:"22:00", days:["fri"], cat:"academy", title:"수학 학원", meta:["금"]},
-    {id:"ridein3", s:"22:00", e:"22:30", days:["fri"], cat:"ride", title:"수학 학원 귀가 · 라이드", note:"학원 → 집 차 21분 · 라이드 30분 확보", meta:["22:30 귀가"]},
+    {id:"dinner2", s:"17:40", e:"18:20", days:["tue","thu"], cat:"meal", title:"이른 저녁 식사", note:"저녁 식사 후 자유시간"},
+    {id:"eve_tt", s:"18:20", e:"21:30", days:["tue","thu"], cat:"free", title:"저녁 자유 · 독서 · 취침 준비", note:"저녁 식사 후 여유 시간 · 21:30 취침 준비"},
+    {id:"dinner3", s:"19:20", e:"19:55", days:["fri"], cat:"meal", title:"저녁 식사 (간단히)", note:"토피아 19:15 끝 → 바로 저녁"},
+    {id:"eve_fri", s:"19:55", e:"21:30", days:["fri"], cat:"free", title:"저녁 자유 · 독서 · 취침 준비", note:"토피아·저녁 끝 · 독서 · 취침 준비"},
     {id:"sat_wake", s:"09:30", e:"10:00", days:["sat"], cat:"meal", title:"늦잠 · 아침"},
     {id:"sat_ar", s:"10:00", e:"11:00", days:["sat"], cat:"free", title:"AR 영어독서 (myON)"},
     {id:"sat_lunch", s:"12:00", e:"13:10", days:["sat"], cat:"meal", title:"점심 식사"},
     {id:"sat_free", s:"14:00", e:"18:00", days:["sat"], cat:"free", title:"자유 · 휴식 (오후)"},
     {kind:"suggest", id:"nl_mon", s:"16:00", e:"17:00", days:["mon"], title:"눈높이 · 월 16:00~17:00 추천", note:"둘 다 17:30 토피아 전 · MJ는 이 시간 자유"},
-    {kind:"suggest", id:"nl_tue", s:"16:00", e:"17:00", days:["tue"], title:"눈높이 · 화 16:00~17:00 추천", note:"17:40 저녁 · 18:30 출발 전에 끝 · 수영 빠진 18:00 자리"},
-    {kind:"warn", id:"nl_old", s:"19:00", e:"20:00", days:["tue"], title:"눈높이 (기존 19:00)", note:"MJ 수학 학원(19:00~22:00) 라이드와 겹침 → 화 16:00 이동 추천"}
+    {kind:"suggest", id:"nl_tue", s:"16:00", e:"17:00", days:["tue"], title:"눈높이 · 화 16:00~17:00 추천", note:"17:40 저녁 · 저녁 전에 끝 · 수영 빠진 18:00 자리"}
   ];
 
   /* ───────── MJ · 오케스트라 캠프 주간 (2027-01-18~22 평일) ───────── */
@@ -885,8 +876,7 @@
     {id:"sat_cprac", s:"16:00", e:"17:00", days:["sat"], cat:"music", title:"첼로 연습", meta:["토"]},
     {id:"sat_free", s:"17:00", e:"18:00", days:["sat"], cat:"free", title:"자유 · 놀이"},
     {kind:"suggest", id:"nl_mon", s:"16:00", e:"17:00", days:["mon"], title:"눈높이 · 월 16:00~17:00 추천", note:"17:30 토피아 전까지 · 오후가 통째로 비어 있어요"},
-    {kind:"suggest", id:"nl_tue", s:"16:00", e:"17:00", days:["tue"], title:"눈높이 · 화 16:00~17:00 추천", note:"17:30 토피아 전에 끝 · 수영 빠진 18:00 자리"},
-    {kind:"warn", id:"nl_old", s:"19:00", e:"20:00", days:["tue"], title:"눈높이 (기존 19:00)", note:"그 시간엔 MJ 수학 학원 라이드 → 화 16:00 이동 추천"}
+    {kind:"suggest", id:"nl_tue", s:"16:00", e:"17:00", days:["tue"], title:"눈높이 · 화 16:00~17:00 추천", note:"17:30 토피아 전에 끝 · 수영 빠진 18:00 자리"}
   ];
 
 
@@ -1684,7 +1674,7 @@
       tg.setAttribute("aria-expanded", VAC_OPEN ? "true" : "false");
       tg.textContent = VAC_OPEN
         ? "❄️ 1/4(월) 방학부터 적용되는 안내 접기 ▴"
-        : "❄️ 1/4(월) 방학부터 적용되는 안내 (역사·캠프 라이드·수학 학원·눈높이) ▾";
+        : "❄️ 1/4(월) 방학부터 적용되는 안내 (역사·캠프 라이드·눈높이) ▾";
     }
   }
 
