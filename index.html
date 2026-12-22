@@ -38,8 +38,8 @@
     --c-academy-bg:#FCEDDB;
     --c-study:#2F6FCF;
     --c-study-bg:#E5EFFC;
-    --c-music:#C74A72;
-    --c-music-bg:#FCE6ED;
+    --c-music:#C07213;/* 악기 연습·캠프도 방과후·학원·레슨과 같은 색으로 통일 */
+    --c-music-bg:#FCEDDB;
     --c-meal:#8A7550;
     --c-meal-bg:#F3ECDE;
     --c-ride:#C2413C;
@@ -78,8 +78,8 @@
       --c-academy-bg:#33240F;
       --c-study:#86B4F5;
       --c-study-bg:#122239;
-      --c-music:#F191B1;
-      --c-music-bg:#331420;
+      --c-music:#E8A85C;
+      --c-music-bg:#33240F;
       --c-meal:#C9B48B;
       --c-meal-bg:#2A2418;
       --c-ride:#F1928C;
@@ -773,10 +773,10 @@
     {k:"sat", n:"토"}
   ];
   var CAT = {
-    school:  {n:"학교 방과후"},
-    academy: {n:"학원·레슨"},
+    school:  {n:"학교 수업"},
+    academy: {n:"방과후·학원·레슨", legendN:"방과후·학원·레슨·악기 연습"},
     study:   {n:"숙제·공부"},
-    music:   {n:"악기 연습"},
+    music:   {n:"악기 연습", noLegend:true},
     meal:    {n:"식사·휴식"},
     ride:    {n:"라이드·이동", c:"move"},
     free:    {n:"독서·자유"}
@@ -789,7 +789,7 @@
   var MJ_VAC = [
     {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사 · 등교 준비", note:"등교 10:40 — 여유로운 아침 · 10:30 집 출발", meta:["월~금"]},
     {id:"mfree", s:"08:45", e:"10:40", days:WEEK, cat:"free", title:"오전 자유 · 독서", note:"영어 방과후 폐강으로 오전이 비었어요 · 10:30 집 출발 → 10:40 등교 (차 8분)"},
-    {id:"hist", s:"10:40", e:"12:10", days:WEEK, cat:"school", title:"역사 3~4교시", note:"10:40 등교 · 12:10 개별 하교 (스쿨버스 없음)", meta:["학교","월~금"]},
+    {id:"hist", s:"10:40", e:"12:10", days:WEEK, cat:"academy", title:"역사 3~4교시", note:"10:40 등교 · 12:10 개별 하교 (스쿨버스 없음)", meta:["학교","월~금"]},
     {id:"pickup", s:"12:10", e:"12:20", days:WEEK, cat:"ride", title:"개별 픽업 · 집으로", note:"12:02 집 출발 → 12:10 학교 (차 8분)", meta:["엄마 픽업"]},
     {id:"lunch", s:"12:20", e:"13:10", days:WEEK, cat:"meal", title:"점심 식사 & 휴식"},
     {id:"vprac", s:"13:10", e:"14:00", days:WEEK.concat(["sat"]), cat:"music", title:"바이올린 연습", meta:["매일"]},
@@ -1268,8 +1268,9 @@
   function legendHtml(){
     var h = "";
     Object.keys(CAT).forEach(function(k){
+      if(CAT[k].noLegend) return;
       var ck = CAT[k].c || k;
-      h += '<span class="lg"><i style="background:var(--c-' + ck + ')"></i>' + esc(CAT[k].n) + '</span>';
+      h += '<span class="lg"><i style="background:var(--c-' + ck + ')"></i>' + esc(CAT[k].legendN || CAT[k].n) + '</span>';
     });
     h += '<span class="lg"><i class="i-sug"></i>추천 슬롯</span>'
        + '<span class="lg"><i class="i-warn"></i>겹침</span>';
