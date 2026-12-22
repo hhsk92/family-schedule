@@ -44,8 +44,11 @@
     --c-meal-bg:#F3ECDE;
     --c-ride:#C2413C;
     --c-ride-bg:#FBE8E6;
-    --c-free:#5F7F2E;
-    --c-free-bg:#EFF5E2;
+    --c-move:#495057;
+    --c-move-bg:#F1F3F5;
+    --c-move-line:#CED4DA;
+    --c-free:#2F6FCF;
+    --c-free-bg:#E5EFFC;
     --hl:rgba(255,214,92,.55);
     --now:#E5484D;
     --shadow:0 1px 1px rgba(90,70,40,.05), 0 8px 20px -14px rgba(90,70,40,.35);
@@ -81,8 +84,11 @@
       --c-meal-bg:#2A2418;
       --c-ride:#F1928C;
       --c-ride-bg:#331614;
-      --c-free:#A9C777;
-      --c-free-bg:#1E2A12;
+      --c-move:#CED4DA;
+      --c-move-bg:#2B3035;
+      --c-move-line:#495057;
+      --c-free:#86B4F5;
+      --c-free-bg:#122239;
       --hl:rgba(255,214,92,.22);
       --now:#FF7A7A;
       --shadow:0 1px 1px rgba(0,0,0,.4), 0 10px 24px -16px rgba(0,0,0,.9);
@@ -313,7 +319,7 @@
   .blk.cat-music{--catc:var(--c-music);--catbg:var(--c-music-bg)}
   .blk.cat-meal{--catc:var(--c-meal);--catbg:var(--c-meal-bg)}
   .blk.cat-free{--catc:var(--c-free);--catbg:var(--c-free-bg)}
-  .blk.cat-ride{--catc:var(--c-ride);--catbg:var(--c-ride-bg)}
+  .blk.cat-ride{--catc:var(--c-move);--catbg:var(--c-move-bg);border-color:var(--c-move-line);border-left-color:var(--c-move)}
 
   .b-time{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.5px;font-weight:600;letter-spacing:-.03em;color:var(--catc);line-height:1.3;white-space:nowrap}
   .b-title{font-size:11px;font-weight:700;line-height:1.3;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;word-break:keep-all;overflow-wrap:anywhere}
@@ -337,8 +343,8 @@
   }
   .blk.micro .b-title{display:block;font-size:9px;line-height:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset;word-break:normal}
   .blk.micro.cat-ride{
-    background:var(--c-ride-bg);
-    background:repeating-linear-gradient(45deg, var(--c-ride-bg) 0 4px, color-mix(in srgb, var(--c-ride) 24%, var(--c-ride-bg)) 4px 8px);
+    background:var(--c-move-bg);
+    background:repeating-linear-gradient(45deg, var(--c-move-bg) 0 4px, color-mix(in srgb, var(--c-move) 24%, var(--c-move-bg)) 4px 8px);
   }
   .blk.micro .b-chk{top:1px;right:1px;width:12px;height:12px;line-height:12px;font-size:8px}
 
@@ -511,7 +517,7 @@
   .tag.cat-music{--catc:var(--c-music);--catbg:var(--c-music-bg)}
   .tag.cat-meal{--catc:var(--c-meal);--catbg:var(--c-meal-bg)}
   .tag.cat-free{--catc:var(--c-free);--catbg:var(--c-free-bg)}
-  .tag.cat-ride{--catc:var(--c-ride);--catbg:var(--c-ride-bg)}
+  .tag.cat-ride{--catc:var(--c-move);--catbg:var(--c-move-bg)}
   .tag.tag-sug{color:var(--mj);background:var(--mj-soft)}
   .tag.tag-warn{color:var(--c-ride);background:var(--c-ride-bg)}
   .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
@@ -772,7 +778,7 @@
     study:   {n:"숙제·공부"},
     music:   {n:"악기 연습"},
     meal:    {n:"식사·휴식"},
-    ride:    {n:"라이드·이동"},
+    ride:    {n:"라이드·이동", c:"move"},
     free:    {n:"독서·자유"}
   };
 
@@ -1262,7 +1268,8 @@
   function legendHtml(){
     var h = "";
     Object.keys(CAT).forEach(function(k){
-      h += '<span class="lg"><i style="background:var(--c-' + k + ')"></i>' + esc(CAT[k].n) + '</span>';
+      var ck = CAT[k].c || k;
+      h += '<span class="lg"><i style="background:var(--c-' + ck + ')"></i>' + esc(CAT[k].n) + '</span>';
     });
     h += '<span class="lg"><i class="i-sug"></i>추천 슬롯</span>'
        + '<span class="lg"><i class="i-warn"></i>겹침</span>';
