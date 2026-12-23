@@ -791,8 +791,8 @@
       <p class="alert-n">레테 전 임시 일정 · 등원 라이드 15:50~16:20 · 하원 라이드 19:10~19:40 (각 30분) · 1월부터 개학·봄방학에도 이어짐 · 가족 여행일(2/5~12 · 2/18~19)은 여행 메모</p>
     </div>
     <div class="alert acad">
-      <p class="alert-t">🎻 BC 첼로 방학 임시 시간표 (점선) — 월·수·금 11:00~12:00</p>
-      <p class="alert-n">확정 전 임시 일정 · 1/4~15 12:00 민정 역사 하교 라이드(12:10~12:40)와 이어짐 · 1/18~22 민정 오케스트라 캠프(09:30~12:00) 12:00 하원과 겹침</p>
+      <p class="alert-t">🎻 BC 첼로 방학 임시 시간표 (점선) — 월·수·금 16:00~17:00 (집 방문)</p>
+      <p class="alert-n">확정 전 임시 일정 · 집으로 오시는 방문 레슨이라 라이드 없음 · 15:30~16:00 AR 독서·자유 → 16:00~17:00 레슨 → 17:00~17:30 자유 → 17:30 토피아 · 같은 시간 MJ 바이올린(임시·도보 5분)과 겹치지만 BC는 집 안에서 진행</p>
     </div>
     <div class="alert acad">
       <p class="alert-t">🎻 MJ 바이올린 방학 임시 시간표 (점선) — 월·수·금 16:00~17:00</p>
@@ -830,7 +830,7 @@
       <li class="opt avoid">
         <span class="rank">피할 시간</span>
         <b>화·목 15:50~19:40</b>
-        MJ 수학학원(임시) 16:20~19:10과 등원·하원 라이드(15:50~16:20 · 19:10~19:40)가 차 있어요. 평일 17:30~19:15 토피아, 월·수·금 16:00~17:00 MJ 바이올린(임시), 1/4~1/22 14:00~15:00 수영특강, 월·수·금 11:00 BC 첼로(임시)도 피해 주세요.
+        MJ 수학학원(임시) 16:20~19:10과 등원·하원 라이드(15:50~16:20 · 19:10~19:40)가 차 있어요. 평일 17:30~19:15 토피아, 월·수·금 16:00~17:00 MJ 바이올린(임시)·BC 첼로(임시·집 방문), 1/4~1/22 14:00~15:00 수영특강도 피해 주세요.
       </li>
     </ol>
   </section>
@@ -930,9 +930,7 @@
   var BC_VAC = [
     {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사",
       note:"겨울방학 오전 방과후 폐강으로 등교 없음 — 여유롭게"},
-    {id:"mfree", s:"09:00", e:"11:00", days:["mon","wed","fri"], cat:"free", title:"오전 자유 · 독서", note:"11:00 첼로 레슨(임시) 전까지"},
-    {id:"mfree_tue_thu", s:"09:00", e:"11:20", days:["tue","thu"], cat:"free", title:"오전 자유 · 독서"},
-    {id:"cello_tmp", s:"11:00", e:"12:00", days:["mon","wed","fri"], cat:"academy", prov:true, title:"BC CELLO (임시)", note:"확정 전 임시 시간표(점선) · 1/18~22 민정 오케스트라 캠프(09:30~12:00) 12:00 하원과 겹침", meta:["월·수·금 11:00","임시·점선"]},
+    {id:"mfree", s:"09:00", e:"11:20", days:WEEK, cat:"free", title:"오전 자유 · 독서", note:"오전 여유 시간 — 첼로 레슨(집 방문)은 오후 16:00"},
     {id:"lunch", s:"12:00", e:"13:10", days:WEEK, cat:"meal", title:"점심 식사 & 휴식"},
     {id:"cprac", s:"13:10", e:"14:00", days:WEEK, cat:"music", title:"첼로 연습", meta:["월~금"]},
     {id:"study", s:"14:00", e:"15:30", days:WEEK, cat:"study", title:"숙제 · 공부 타임",
@@ -943,7 +941,10 @@
         thu:"교과셈 + 링크 + 토피아 단어·섀도잉 예습",
         fri:"교과셈 + 링크 + 토피아 단어·섀도잉 예습"
       }},
-    {id:"ar", s:"15:30", e:"17:30", days:WEEK, cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이"},
+    {id:"ar_pre", s:"15:30", e:"16:00", days:["mon","wed","fri"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이", note:"16:00 첼로 레슨(집 방문) 전까지"},
+    {id:"cello_tmp", s:"16:00", e:"17:00", days:["mon","wed","fri"], cat:"academy", prov:true, title:"BC CELLO (임시)", note:"방문 레슨(집) · 확정 전 임시 시간표 — 라이드 없음", meta:["월·수·금 16:00","집 방문","임시·점선"]},
+    {id:"ar_post", s:"17:00", e:"17:30", days:["mon","wed","fri"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이", note:"첼로 레슨 끝 → 17:30 토피아 준비"},
+    {id:"ar", s:"15:30", e:"17:30", days:["tue","thu"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이"},
     {id:"topia", s:"17:30", e:"18:10", days:WEEK, cat:"academy", title:"토피아 (비전트랙)", meta:["기기 2대","월~금"]},
     {id:"dinner", s:"18:10", e:"19:00", days:WEEK, cat:"meal", title:"저녁 식사"},
     {id:"free_eve", s:"19:00", e:"20:00", days:["tue","wed","thu","fri"], cat:"free", title:"자유시간 · 취침 준비"},
@@ -1097,7 +1098,7 @@
   ];
 
   /* ───────── BC · 봄방학 (2027-02-06~03-01) ───────── */
-  /* BC_VAC 기준이되 방학 임시 첼로(월·수·금 11:00)는 넣지 않는다 — 확정 전 임시 시간표라 봄방학에는 미반영 */
+  /* BC_VAC 기준이되 방학 임시 첼로(월·수·금 16:00~17:00 집 방문)는 넣지 않는다 — 확정 전 임시 시간표라 봄방학에는 미반영 */
   var BC_SPR = [
     {id:"spr_wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사", note:"봄방학 — 여유롭게"},
     {id:"spr_mfree", s:"09:00", e:"12:00", days:WEEK, cat:"free", title:"오전 자유 · 독서"},
@@ -1190,20 +1191,6 @@
         }
         return camp.concat(MJ_CAMP_DAY);
       }
-    }
-    /* 오케스트라 캠프 주간(2027-01-18~22): BC 임시 첼로 메모에 캠프 12:00 하원 겹침 안내 */
-    if(child === "bc" && isCampDate(dt) && modeOf(dt) === "vac"){
-      var bcBase = dataFor(child, "vac"), bcOut = [];
-      for(var b2=0;b2<bcBase.length;b2++){
-        var bit = bcBase[b2];
-        if(bit.id === "cello_tmp"){
-          var cp = {};
-          for(var bk in bit) cp[bk] = bit[bk];
-          cp.note = "확정 전 임시 시간표(점선) · 12:00 종료 후 민정 오케스트라 캠프(09:30~12:00) 하원 겹침 — 픽업 순서 확인";
-          bcOut.push(cp);
-        } else bcOut.push(bit);
-      }
-      return bcOut;
     }
     return dataFor(child, modeOf(dt));
   }
@@ -1975,7 +1962,7 @@
         h += '<span class="badge">🎻 1/18~22 ' + N_MJ + ' 오케스트라 캠프 09:30~12:00 (라이드 09:00~09:30 · 12:00~12:30)</span>';
         h += '<span class="badge">🏊 ' + N_MJ + ' 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00</span>';
         h += '<span class="badge">📐 ' + N_MJ + ' 수학학원 (임시·점선) 화·목 16:20~19:10 — 라이드 15:50~16:20 · 19:10~19:40</span>';
-        h += '<span class="badge warn">🎻 ' + N_BC + ' 첼로 (임시·점선) 월·수·금 11:00~12:00 — 확정 전</span>';
+        h += '<span class="badge warn">🎻 ' + N_BC + ' 첼로 (임시·점선) 월·수·금 16:00~17:00 (집 방문) — 확정 전</span>';
         h += '<span class="badge warn">🎻 ' + N_MJ + ' 바이올린 (임시·점선) 월·수·금 16:00~17:00 — 확정 전</span>';
         h += '<span class="badge warn">📚 눈높이 (임시·점선) 월 19:30~20:30 — 민정·병찬 공동 · 확정 전</span>';
         h += '<span class="badge warn">🏊 1월부터 수영(화·목 18:00) 빠진 것으로 보고 짰어요</span>';
@@ -2076,7 +2063,7 @@
         html += '<div>🏊 ' + N_MJ + ' 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00 — 왕복 라이드 13:30~14:00 · 15:00~15:30 · 셔틀 미정차 · 1/5 겹침 · 1/22 공개수업</div>';
       }
       if(anyVacWk && !holDt){
-        html += '<div>🎻 ' + N_BC + ' 첼로 레슨 (임시·점선) 월·수·금 11:00~12:00 — 확정 전 임시 시간표 · 1/18~22 ' + N_MJ + ' 오케스트라 캠프 12:00 하원과 겹침</div>';
+        html += '<div>🎻 ' + N_BC + ' 첼로 레슨 (임시·점선) 월·수·금 16:00~17:00 (집 방문) — 확정 전 임시 시간표 · 방문 레슨이라 라이드 없음</div>';
         html += '<div>🎻 ' + N_MJ + ' 바이올린 (임시·점선) 월·수·금 16:00~17:00 — 확정 전 임시 시간표 · 15:30~16:00 짧은 쉼·간식 → 16:00 레슨 → 17:00~17:30 귀가·준비 → 17:30 토피아</div>';
       }
       if(vmode !== "sem"){
@@ -2102,7 +2089,7 @@
       if(hasEnd) html += '<div>🎓 2/5(금) 종업식 — 학기 종료 · 이후 봄방학(2/6~3/1)</div>';
       if(anySchoolWk){
         if(!hasJanOpen && !hasMarOpen) cls += " semweek";
-        html += '<div>🏫 개학·등교 주간 — 겨울방학 수영특강·역사·임시 첼로 11시 없음 · 토피아·레슨·수학학원 정상</div>';
+        html += '<div>🏫 개학·등교 주간 — 겨울방학 수영특강·역사·임시 첼로 16시 없음 · 토피아·레슨·수학학원 정상</div>';
       }
       if(anySpringWk){
         cls += " springweek";
