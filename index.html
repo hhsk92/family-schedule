@@ -53,6 +53,7 @@
     --c-trip-bg:#FDF0D5;
     --c-ride-block:#4B5563;/* 라이드 — 진한 회색 배경 + 흰 글씨 */
     --c-ride-block-2:#374151;
+    --c-home-line:#D1D5DB;/* 집 일정 — 투명 배경 + 얇은 회색 테두리 */
     --hl:rgba(255,214,92,.55);
     --now:#E5484D;
     --shadow:0 1px 1px rgba(90,70,40,.05), 0 8px 20px -14px rgba(90,70,40,.35);
@@ -97,6 +98,7 @@
       --c-trip-bg:#3A2A12;
       --c-ride-block:#4B5563;
       --c-ride-block-2:#374151;
+      --c-home-line:rgba(255,255,255,.2);
       --hl:rgba(255,214,92,.22);
       --now:#FF7A7A;
       --shadow:0 1px 1px rgba(0,0,0,.4), 0 10px 24px -16px rgba(0,0,0,.9);
@@ -199,6 +201,7 @@
   .lg i.i-sug{width:13px;height:10px;border-radius:3px;border:1.5px dashed var(--mj);background:var(--mj-soft)}
   .lg i.i-warn{width:13px;height:10px;border-radius:3px;border:1.5px dashed var(--c-ride);background:var(--c-ride-bg)}
   .lg i.i-prov{width:13px;height:10px;border-radius:3px;border:1.5px dashed var(--c-academy);background:var(--c-academy-bg);background:color-mix(in srgb,var(--c-academy-bg) 55%,transparent)}
+  .lg i.i-home{width:13px;height:10px;border-radius:3px;border:1px solid var(--c-home-line);background:transparent}
 
   .swipe-hint{display:none;font-size:10.5px;font-weight:600;color:var(--ink-faint);margin:0 2px 6px}
   @media (max-width:779px){ .swipe-hint.single{display:block} }
@@ -382,17 +385,15 @@
   .lg.lg-ride{background:var(--c-ride-block);color:#FFFFFF;padding:1px 8px 1px 6px;border-radius:999px}
   .lg.lg-ride i{background:#FFFFFF}
 
-  /* ── 집에 있는 시간(자유·식사·휴식·숙제·악기 연습)은 네모박스 없이 글씨만 (2026-12-23 개편) ──
-     학교·학원·레슨·토피아·라이드·여행 박스만 남기고, 점선 임시(.prov)·공휴일(.holiday)은 박스 유지 */
+  /* ── 집에 있는 시간(자유·식사·휴식·숙제·악기 연습)은 투명 배경 + 얇은 회색 테두리만, 왼쪽 강조선 없음 (2026-12-23 개편) ──
+     학교·학원·레슨·토피아·라이드·여행만 색 박스로 남기고, 점선 임시(.prov)·공휴일(.holiday)은 기존 스타일 유지 */
   .blk.cat-meal:not(.prov):not(.holiday),
   .blk.cat-free:not(.prov):not(.holiday),
   .blk.cat-study:not(.prov),
   .blk.cat-music:not(.prov){
     background:transparent;
-    border:0;
+    border:1px solid var(--c-home-line);
     box-shadow:none;
-    border-radius:0;
-    padding-left:2px;
   }
   .blk.cat-meal:not(.prov):not(.holiday) .b-title,
   .blk.cat-free:not(.prov):not(.holiday) .b-title,
@@ -409,7 +410,11 @@
   .blk.cat-meal.micro:not(.prov),
   .blk.cat-free.micro:not(.prov),
   .blk.cat-study.micro:not(.prov),
-  .blk.cat-music.micro:not(.prov){background:transparent;border:0;border-left:0}
+  .blk.cat-music.micro:not(.prov){background:transparent;border:1px solid var(--c-home-line);border-radius:5px}
+  .blk.cat-meal.micro:not(.prov) .b-title,
+  .blk.cat-free.micro:not(.prov) .b-title,
+  .blk.cat-study.micro:not(.prov) .b-title,
+  .blk.cat-music.micro:not(.prov) .b-title{line-height:14px}
   /* 가족 여행 블록 */
   .blk.cat-trip{--catc:var(--c-trip);--catbg:var(--c-trip-bg)}
   .tag.cat-trip{--catc:var(--c-trip);--catbg:var(--c-trip-bg)}
@@ -853,11 +858,11 @@
   var CAT = {
     school:  {n:"학교 수업", legendN:"학교 수업 (초록)"},
     academy: {n:"방과후·학원·레슨", legendN:"방과후·학원·레슨·토피아 (파랑)"},
-    study:   {n:"숙제·공부", legendN:"숙제·공부·악기 연습 (집 · 글씨만)"},
+    study:   {n:"숙제·공부", legendN:"숙제·공부·악기 연습 (집 · 회색 테두리)"},
     music:   {n:"악기 연습", noLegend:true},
-    meal:    {n:"식사·휴식", legendN:"식사·휴식·기상 (집 · 글씨만)"},
+    meal:    {n:"식사·휴식", legendN:"식사·휴식·기상 (집 · 회색 테두리)"},
     ride:    {n:"라이드·이동", c:"move", legendN:"라이드·이동 (회색)"},
-    free:    {n:"독서·자유", legendN:"독서·자유 (집 · 글씨만)"},
+    free:    {n:"독서·자유", legendN:"독서·자유 (집 · 회색 테두리)"},
     trip:    {n:"가족 여행", noLegend:true}
   };
 
@@ -1602,7 +1607,7 @@
       }
       var ck = CAT[k].c || k;
       if(k === "meal" || k === "free" || k === "study"){
-        h += '<span class="lg"><i style="background:transparent;border:1.5px solid var(--ink-faint)"></i>' + esc(CAT[k].legendN || CAT[k].n) + '</span>';
+        h += '<span class="lg"><i class="i-home"></i>' + esc(CAT[k].legendN || CAT[k].n) + '</span>';
         return;
       }
       h += '<span class="lg"><i style="background:var(--c-' + ck + ')"></i>' + esc(CAT[k].legendN || CAT[k].n) + '</span>';
