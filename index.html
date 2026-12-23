@@ -389,8 +389,8 @@
      학교·학원·레슨·토피아·라이드·여행만 색 박스로 남기고, 점선 임시(.prov)·공휴일(.holiday)은 기존 스타일 유지 */
   .blk.cat-meal:not(.prov):not(.holiday),
   .blk.cat-free:not(.prov):not(.holiday),
-  .blk.cat-study:not(.prov),
-  .blk.cat-music:not(.prov){
+  .blk.cat-study:not(.prov):not(.holiday),
+  .blk.cat-music:not(.prov):not(.holiday){
     background:transparent;
     border:1px solid var(--c-home-line);
     box-shadow:none;
@@ -411,10 +411,10 @@
   .blk.cat-free.micro:not(.prov),
   .blk.cat-study.micro:not(.prov),
   .blk.cat-music.micro:not(.prov){background:transparent;border:1px solid var(--c-home-line);border-radius:5px}
-  .blk.cat-meal.micro:not(.prov) .b-title,
-  .blk.cat-free.micro:not(.prov) .b-title,
-  .blk.cat-study.micro:not(.prov) .b-title,
-  .blk.cat-music.micro:not(.prov) .b-title{line-height:14px}
+  .blk.cat-meal.micro:not(.prov):not(.holiday) .b-title,
+  .blk.cat-free.micro:not(.prov):not(.holiday) .b-title,
+  .blk.cat-study.micro:not(.prov):not(.holiday) .b-title,
+  .blk.cat-music.micro:not(.prov):not(.holiday) .b-title{line-height:14px}
   /* 가족 여행 블록 */
   .blk.cat-trip{--catc:var(--c-trip);--catbg:var(--c-trip-bg)}
   .tag.cat-trip{--catc:var(--c-trip);--catbg:var(--c-trip-bg)}
