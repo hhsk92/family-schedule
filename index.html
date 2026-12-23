@@ -190,6 +190,7 @@
   .lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
   .lg i.i-sug{width:13px;height:10px;border-radius:3px;border:1.5px dashed var(--mj);background:var(--mj-soft)}
   .lg i.i-warn{width:13px;height:10px;border-radius:3px;border:1.5px dashed var(--c-ride);background:var(--c-ride-bg)}
+  .lg i.i-prov{width:13px;height:10px;border-radius:3px;border:1.5px dashed var(--c-academy);background:var(--c-academy-bg);background:color-mix(in srgb,var(--c-academy-bg) 55%,transparent)}
 
   .swipe-hint{display:none;font-size:10.5px;font-weight:600;color:var(--ink-faint);margin:0 2px 6px}
   @media (max-width:779px){ .swipe-hint.single{display:block} }
@@ -320,6 +321,8 @@
   .blk.cat-meal{--catc:var(--c-meal);--catbg:var(--c-meal-bg)}
   .blk.cat-free{--catc:var(--c-free);--catbg:var(--c-free-bg)}
   .blk.cat-ride{--catc:var(--c-move);--catbg:var(--c-move-bg);border-color:var(--c-move-line);border-left-color:var(--c-move)}
+  /* 임시(확정 전) 일정 — 점선 테두리 · 반투명 */
+  .blk.prov{background:var(--catbg);background:color-mix(in srgb, var(--catbg) 55%, transparent);border:1.5px dashed var(--catc);border-left:1.5px dashed var(--catc);box-shadow:none}
 
   .b-time{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.5px;font-weight:600;letter-spacing:-.03em;color:var(--catc);line-height:1.3;white-space:nowrap}
   .b-title{font-size:11px;font-weight:700;line-height:1.3;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;word-break:keep-all;overflow-wrap:anywhere}
@@ -703,8 +706,8 @@
       <p class="alert-n">캠프 왕복 라이드 각 30분 — 출발 09:00~09:30 · 귀가 12:00~12:30 · 캠프 주 오전은 역사 대신 캠프</p>
     </div>
     <div class="alert acad">
-      <p class="alert-t">🎻 첼로 오전 시간 상의 후 변경 예정</p>
-      <p class="alert-n">월~금 오전 10:00~11:00 또는 10:30~11:30 후보</p>
+      <p class="alert-t">🎻 BC 첼로 방학 임시 시간표 (점선) — 월·수·금 11:00~12:00</p>
+      <p class="alert-n">확정 전 임시 일정 · 1/4~15 12:00 민정 역사 하교 라이드(12:10~12:40)와 이어짐 · 1/18~22 민정 오케스트라 캠프(09:30~12:00) 12:00 하원과 겹침</p>
     </div>
   </div>
 
@@ -739,7 +742,7 @@
       <li class="opt avoid">
         <span class="rank">피할 시간</span>
         <b>17:30~19:30</b>
-        토피아·저녁 시간과 겹칩니다. 평일 14:00~15:00 수영특강, 목요일 16:30 BC 첼로 레슨 전도 여유가 짧아요.
+        토피아·저녁 시간과 겹칩니다. 평일 14:00~15:00 수영특강, 월·수·금 11:00 BC 첼로(임시) 시간과도 겹쳐요.
       </li>
     </ol>
   </section>
@@ -846,7 +849,9 @@
   var BC_VAC = [
     {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사",
       note:"겨울방학 오전 방과후 폐강으로 등교 없음 — 여유롭게"},
-    {id:"mfree", s:"09:00", e:"11:20", days:WEEK, cat:"free", title:"오전 자유 · 독서", note:"🎻 첼로 오전 이동 후보 시간 (10:00~11:00 또는 10:30~11:30)"},
+    {id:"mfree", s:"09:00", e:"11:00", days:["mon","wed","fri"], cat:"free", title:"오전 자유 · 독서", note:"11:00 첼로 레슨(임시) 전까지"},
+    {id:"mfree_tue_thu", s:"09:00", e:"11:20", days:["tue","thu"], cat:"free", title:"오전 자유 · 독서"},
+    {id:"cello_tmp", s:"11:00", e:"12:00", days:["mon","wed","fri"], cat:"academy", prov:true, title:"BC CELLO (임시)", note:"확정 전 임시 시간표(점선) · 1/18~22 민정 오케스트라 캠프(09:30~12:00) 12:00 하원과 겹침", meta:["월·수·금 11:00","임시·점선"]},
     {id:"lunch", s:"12:00", e:"13:10", days:WEEK, cat:"meal", title:"점심 식사 & 휴식"},
     {id:"cprac", s:"13:10", e:"14:00", days:WEEK, cat:"music", title:"첼로 연습", meta:["월~금"]},
     {id:"study", s:"14:00", e:"15:30", days:WEEK, cat:"study", title:"숙제 · 공부 타임",
@@ -857,14 +862,10 @@
         thu:"교과셈 + 링크 + 토피아 단어·섀도잉 예습",
         fri:"교과셈 + 링크 + 토피아 단어·섀도잉 예습"
       }},
-    {id:"ar", s:"15:30", e:"17:30", days:["mon","tue","wed","fri"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이"},
-    {id:"ar_thu", s:"15:30", e:"16:25", days:["thu"], cat:"free", title:"AR 영어독서 & 자유", note:"16:25 레슨 준비"},
-    {id:"clesson_thu", s:"16:30", e:"17:30", days:["thu"], cat:"academy", title:"첼로 레슨", note:"선생님과 상의 후 오전 이동 예정", meta:["목"]},
+    {id:"ar", s:"15:30", e:"17:30", days:WEEK, cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이"},
     {id:"topia", s:"17:30", e:"18:10", days:WEEK, cat:"academy", title:"토피아 (비전트랙)", meta:["기기 2대","월~금"]},
-    {id:"clesson_mon", s:"18:30", e:"19:30", days:["mon"], cat:"academy", title:"첼로 레슨", note:"선생님과 상의 후 오전 이동 예정", meta:["월"]},
-    {id:"dinner_mon", s:"19:30", e:"20:30", days:["mon"], cat:"meal", title:"저녁 식사 & 자유시간", note:"레슨 끝나고 · 취침 준비"},
-    {id:"dinner", s:"18:10", e:"19:00", days:["tue","wed","thu","fri"], cat:"meal", title:"저녁 식사"},
-    {id:"free_eve", s:"19:00", e:"20:00", days:["tue","wed","thu","fri"], cat:"free", title:"자유시간 · 취침 준비"},
+    {id:"dinner", s:"18:10", e:"19:00", days:WEEK, cat:"meal", title:"저녁 식사"},
+    {id:"free_eve", s:"19:00", e:"20:00", days:WEEK, cat:"free", title:"자유시간 · 취침 준비"},
     {id:"sat_wake", s:"08:30", e:"10:00", days:["sat"], cat:"meal", title:"아침 · 여유"},
     {id:"soccerout", s:"10:00", e:"10:30", days:["sat"], cat:"ride", title:"⚽ 축구 출발 · 라이드", note:"집 → 축구장 · 30분 라이드", meta:["토","30분 라이드"]},
     {id:"soccer", s:"10:30", e:"12:30", days:["sat"], cat:"academy", title:"BC 축구", note:"셔틀 없음 · 축구장 왕복 라이드 10:00~10:30 · 12:30~13:00", meta:["토"]},
@@ -968,6 +969,20 @@
         }
         return camp.concat(MJ_CAMP_DAY);
       }
+    }
+    /* 오케스트라 캠프 주간(2027-01-18~22): BC 임시 첼로 메모에 캠프 12:00 하원 겹침 안내 */
+    if(child === "bc" && isCampDate(dt) && modeOf(dt) === "vac"){
+      var bcBase = dataFor(child, "vac"), bcOut = [];
+      for(var b2=0;b2<bcBase.length;b2++){
+        var bit = bcBase[b2];
+        if(bit.id === "cello_tmp"){
+          var cp = {};
+          for(var bk in bit) cp[bk] = bit[bk];
+          cp.note = "확정 전 임시 시간표(점선) · 12:00 종료 후 민정 오케스트라 캠프(09:30~12:00) 하원 겹침 — 픽업 순서 확인";
+          bcOut.push(cp);
+        } else bcOut.push(bit);
+      }
+      return bcOut;
     }
     return dataFor(child, modeOf(dt));
   }
@@ -1152,6 +1167,7 @@
         if(microSpans[f].s < x2.s + 22 && microSpans[f].e > x2.s + 1){ flagTop = true; break; }
       }
       var cls = "blk cat-" + x2.it.cat
+              + (x2.it.prov ? " prov" : "")
               + (x2.dur < 34 ? " sz-s" : "")
               + (flagTop ? " flag-top" : "")
               + (isDone(child, day, x2.it.id) ? " done" : "");
@@ -1297,6 +1313,7 @@
     });
     h += '<span class="lg"><i class="i-sug"></i>추천 슬롯</span>'
        + '<span class="lg"><i class="i-warn"></i>겹침</span>';
+    if(modeOf(WEEK_START) === "vac") h += '<span class="lg"><i class="i-prov"></i>임시(점선)</span>';
     return h;
   }
 
@@ -1647,6 +1664,7 @@
         h += '<span class="badge">📅 2027. 1. 4(월) ~ 1. 15(금) · 겨울방학 집중 2주</span>';
         h += '<span class="badge">🎻 1/18~22 ' + N_MJ + ' 오케스트라 캠프 09:30~12:00 (라이드 09:00~09:30 · 12:00~12:30)</span>';
         h += '<span class="badge">🏊 ' + N_MJ + ' 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00</span>';
+        h += '<span class="badge warn">🎻 ' + N_BC + ' 첼로 (임시·점선) 월·수·금 11:00~12:00 — 확정 전</span>';
         h += '<span class="badge warn">🏊 1월부터 수영(화·목 18:00) 빠진 것으로 보고 짰어요</span>';
         h += '<span class="badge warn">❌ 오전 방과후 폐강 — ' + N_MJ + ' 역사 3~4교시만 · 스쿨버스 없음</span>';
       }
@@ -1711,6 +1729,9 @@
       }
       if(hasSwim && vmode === "vac" && !holDt){
         html += '<div>🏊 ' + N_MJ + ' 수영특강 (클래스윔) 1/4~1/22 평일 14:00~15:00 — 왕복 라이드 13:30~14:00 · 15:00~15:30 · 셔틀 미정차 · 1/5 겹침 · 1/22 공개수업</div>';
+      }
+      if(vmode === "vac" && !holDt){
+        html += '<div>🎻 ' + N_BC + ' 첼로 레슨 (임시·점선) 월·수·금 11:00~12:00 — 확정 전 임시 시간표 · 1/18~22 ' + N_MJ + ' 오케스트라 캠프 12:00 하원과 겹침</div>';
       }
       if(vmode === "sem"){
         if(!holDt) cls += " semweek";
