@@ -767,7 +767,7 @@
     </section>
   </main>
 
-  <button type="button" class="vac-toggle" id="vacToggle" aria-expanded="false" hidden>❄️ 1/4(월) 방학부터 적용되는 안내 (역사·캠프 라이드·눈높이) ▾</button>
+  <button type="button" class="vac-toggle" id="vacToggle" aria-expanded="false" hidden>❄️ 1/4(월) 방학부터 적용되는 안내 (역사·캠프 라이드·눈높이·저녁 숙제) ▾</button>
 
   <div class="alerts">
     <div class="alert">
@@ -802,6 +802,10 @@
       <p class="alert-t">📚 눈높이 (임시·점선) — 월 19:30~20:30 (민정·병찬 공동)</p>
       <p class="alert-n">확정 전 임시 일정 · 1/4(월)부터 월요일 저녁으로 이동 · 12월 화 19:00 눈높이한자·한국사는 12월 학기까지</p>
     </div>
+    <div class="alert acad">
+      <p class="alert-t">📚 MJ 저녁 숙제 — 화·목 토피아 숙제 · 월·수·금 수학 숙제</p>
+      <p class="alert-n">수학학원 19:10 종료 · 하원 라이드 19:10~19:40 기준 · 화·목 저녁 식사(19:40~20:20) → 20:20~21:05 토피아 숙제 · 수·금 저녁 식사(19:15~20:05) → 20:05~20:55 수학 숙제 · 월 눈높이 후 저녁 식사(20:30~21:00) → 21:00~21:30 수학 숙제(짧게) · 1월 이후 전 시간표 공통(12월 학기 제외)</p>
+    </div>
   </div>
 
   <section class="panel" id="nunpanel">
@@ -821,7 +825,7 @@
       <li class="opt best">
         <span class="rank">반영한 시간 · 임시</span>
         <b>월요일 19:30~20:30</b>
-        민정·병찬 공동 · 점선(확정 전). MJ는 저녁 식사를 20:30~21:10으로, BC는 저녁 18:10~19:00 뒤 자유시간을 19:00~19:30으로 줄여요.
+        민정·병찬 공동 · 점선(확정 전). MJ는 저녁 식사를 20:30~21:00으로(이어서 21:00~21:30 수학 숙제 짧게), BC는 저녁 18:10~19:00 뒤 자유시간을 19:00~19:30으로 줄여요.
       </li>
       <li class="opt avoid">
         <span class="rank">피할 시간</span>
@@ -894,13 +898,15 @@
     {id:"vin_tmp", s:"16:00", e:"17:00", days:["mon","wed","fri"], cat:"academy", prov:true, title:"MJ VIOLIN (임시)", note:"확정 전 임시 시간표(점선) · 월·수·금 16:00~17:00 · 같은 동 윗층 · 도보 5분", meta:["월·수·금 16:00","임시·점선"]},
     {id:"vin_back", s:"17:00", e:"17:30", days:["mon","wed","fri"], cat:"free", title:"귀가 · 토피아 준비", note:"도보 5분 귀가 → 17:30 토피아 접속"},
     {id:"topia", s:"17:30", e:"19:15", days:["mon","wed","fri"], cat:"academy", title:"토피아 LIVE", meta:["기기 2대","월·수·금"]},
-    {id:"dinner1", s:"19:20", e:"20:10", days:["wed","fri"], cat:"meal", title:"가족 저녁 식사"},
-    {id:"free1", s:"20:10", e:"21:30", days:["wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
+    {id:"dinner1", s:"19:15", e:"20:05", days:["wed","fri"], cat:"meal", title:"가족 저녁 식사"},
+    {id:"hw_math_wf", s:"20:05", e:"20:55", days:["wed","fri"], cat:"study", title:"수학 숙제", note:"수·금 저녁 수학 숙제"},
+    {id:"free1", s:"20:55", e:"21:30", days:["wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
-    {id:"dinner_mon", s:"20:30", e:"21:10", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
-    {id:"free_mon_eve", s:"21:10", e:"21:30", days:["mon"], cat:"free", title:"취침 준비"},
-    {id:"dinner2", s:"19:40", e:"20:30", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
-    {id:"eve_tt", s:"20:30", e:"21:30", days:["tue","thu"], cat:"free", title:"저녁 자유 · 독서 · 취침 준비", note:"저녁 식사 후 여유 시간 · 21:30 취침 준비"},
+    {id:"dinner_mon", s:"20:30", e:"21:00", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
+    {id:"hw_math_mon", s:"21:00", e:"21:30", days:["mon"], cat:"study", title:"수학 숙제 (짧게)", note:"월 저녁 수학 숙제 · 눈높이 후 가볍게 점검"},
+    {id:"dinner2", s:"19:40", e:"20:20", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
+    {id:"hw_topia_tt", s:"20:20", e:"21:05", days:["tue","thu"], cat:"study", title:"토피아 숙제", note:"화·목 저녁 토피아 숙제"},
+    {id:"eve_tt", s:"21:05", e:"21:30", days:["tue","thu"], cat:"free", title:"자유 · 취침 준비", note:"토피아 숙제 후 여유 시간 · 21:30 취침 준비"},
     {id:"sat_wake", s:"09:30", e:"10:00", days:["sat"], cat:"meal", title:"늦잠 · 아침"},
     {id:"sat_ar", s:"10:00", e:"11:00", days:["sat"], cat:"free", title:"AR 영어독서 (myON)"},
     {id:"sat_lunch", s:"12:00", e:"13:10", days:["sat"], cat:"meal", title:"점심 식사"},
@@ -1031,13 +1037,15 @@
     {id:"sem_study_a", s:"16:20", e:"17:20", days:["mon"], cat:"study", title:"숙제 · 악기 연습", note:"바이올린 연습 · 눈높이 · 토피아 숙제"},
     {id:"sem_vin", s:"16:30", e:"17:30", days:["wed","fri"], cat:"academy", title:"바이올린 레슨", note:"레슨 끝나면 바로 토피아 접속", meta:["수·금 16:30"]},
     {id:"sem_topi", s:"17:30", e:"19:15", days:["mon","wed","fri"], cat:"academy", title:"토피아 LIVE", noteByDay:{wed:"레슨 끝나고 17:35 접속", fri:"레슨 끝나고 17:35 접속"}, meta:["기기 2대","월·수·금"]},
-    {id:"sem_dinner_a", s:"19:20", e:"20:10", days:["wed","fri"], cat:"meal", title:"가족 저녁 식사"},
-    {id:"sch_dinner_tt", s:"19:40", e:"20:30", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
-    {id:"sem_free_a", s:"20:10", e:"21:30", days:["wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
-    {id:"sch_free_tt", s:"20:30", e:"21:30", days:["tue","thu"], cat:"free", title:"저녁 자유 · 독서 · 취침 준비"},
+    {id:"sem_dinner_a", s:"19:15", e:"20:05", days:["wed","fri"], cat:"meal", title:"가족 저녁 식사"},
+    {id:"sch_hw_math_wf", s:"20:05", e:"20:55", days:["wed","fri"], cat:"study", title:"수학 숙제", note:"수·금 저녁 수학 숙제"},
+    {id:"sem_free_a", s:"20:55", e:"21:30", days:["wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
+    {id:"sch_dinner_tt", s:"19:40", e:"20:20", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
+    {id:"sch_hw_topia_tt", s:"20:20", e:"21:05", days:["tue","thu"], cat:"study", title:"토피아 숙제", note:"화·목 저녁 토피아 숙제"},
+    {id:"sch_free_tt", s:"21:05", e:"21:30", days:["tue","thu"], cat:"free", title:"자유 · 취침 준비"},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
-    {id:"sch_dinner_mon", s:"20:30", e:"21:10", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
-    {id:"sch_free_mon", s:"21:10", e:"21:30", days:["mon"], cat:"free", title:"취침 준비"},
+    {id:"sch_dinner_mon", s:"20:30", e:"21:00", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
+    {id:"sch_hw_math_mon", s:"21:00", e:"21:30", days:["mon"], cat:"study", title:"수학 숙제 (짧게)", note:"월 저녁 수학 숙제 · 눈높이 후 가볍게 점검"},
     {id:"sem_sat_wake", s:"09:30", e:"10:00", days:["sat"], cat:"meal", title:"늦잠 · 아침"},
     {id:"sem_sat_ar", s:"10:00", e:"11:00", days:["sat"], cat:"free", title:"AR 영어독서 (myON)"},
     {id:"sem_sat_vprac", s:"11:00", e:"11:40", days:["sat"], cat:"music", title:"바이올린 연습"},
@@ -1072,13 +1080,15 @@
     {id:"spr_vinback", s:"17:30", e:"17:35", days:["wed","fri"], cat:"ride", title:"레슨 끝 · 5분 내 귀가", note:"17:35 집 도착 → 바로 토피아 접속 (5분 늦게 들어감)", meta:["도보 5분"]},
     {id:"spr_topia", s:"17:30", e:"19:15", days:["mon"], cat:"academy", title:"토피아 LIVE", meta:["기기 2대"]},
     {id:"spr_topia_wf", s:"17:35", e:"19:15", days:["wed","fri"], cat:"academy", title:"토피아 LIVE", note:"바이올린 레슨 끝 → 도보 5분 귀가 → 17:35 접속 (5분 늦게)", meta:["기기 2대","17:35 접속"]},
-    {id:"spr_dinner_mwf", s:"19:20", e:"20:10", days:["wed","fri"], cat:"meal", title:"가족 저녁 식사"},
-    {id:"spr_dinner_tt", s:"19:40", e:"20:30", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
-    {id:"spr_free_mwf", s:"20:10", e:"21:30", days:["wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
-    {id:"spr_free_tt", s:"20:30", e:"21:30", days:["tue","thu"], cat:"free", title:"저녁 자유 · 독서 · 취침 준비"},
+    {id:"spr_dinner_mwf", s:"19:15", e:"20:05", days:["wed","fri"], cat:"meal", title:"가족 저녁 식사"},
+    {id:"spr_hw_math_wf", s:"20:05", e:"20:55", days:["wed","fri"], cat:"study", title:"수학 숙제", note:"수·금 저녁 수학 숙제"},
+    {id:"spr_free_mwf", s:"20:55", e:"21:30", days:["wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
+    {id:"spr_dinner_tt", s:"19:40", e:"20:20", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
+    {id:"spr_hw_topia_tt", s:"20:20", e:"21:05", days:["tue","thu"], cat:"study", title:"토피아 숙제", note:"화·목 저녁 토피아 숙제"},
+    {id:"spr_free_tt", s:"21:05", e:"21:30", days:["tue","thu"], cat:"free", title:"자유 · 취침 준비"},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
-    {id:"spr_dinner_mon", s:"20:30", e:"21:10", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
-    {id:"spr_free_mon", s:"21:10", e:"21:30", days:["mon"], cat:"free", title:"취침 준비"},
+    {id:"spr_dinner_mon", s:"20:30", e:"21:00", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
+    {id:"spr_hw_math_mon", s:"21:00", e:"21:30", days:["mon"], cat:"study", title:"수학 숙제 (짧게)", note:"월 저녁 수학 숙제 · 눈높이 후 가볍게 점검"},
     {id:"spr_sat_wake", s:"09:30", e:"10:00", days:["sat"], cat:"meal", title:"늦잠 · 아침"},
     {id:"spr_sat_ar", s:"10:00", e:"11:00", days:["sat"], cat:"free", title:"AR 영어독서 (myON)"},
     {id:"spr_sat_lunch", s:"12:00", e:"13:10", days:["sat"], cat:"meal", title:"점심 식사"},
@@ -2010,7 +2020,7 @@
       tg.setAttribute("aria-expanded", VAC_OPEN ? "true" : "false");
       tg.textContent = VAC_OPEN
         ? "❄️ 1/4(월) 방학부터 적용되는 안내 접기 ▴"
-        : "❄️ 1/4(월) 방학부터 적용되는 안내 (역사·캠프 라이드·눈높이) ▾";
+        : "❄️ 1/4(월) 방학부터 적용되는 안내 (역사·캠프 라이드·눈높이·저녁 숙제) ▾";
     }
   }
 
@@ -2071,6 +2081,7 @@
       }
       if(vmode !== "sem"){
         html += '<div>📚 눈높이 (임시·점선) 월 19:30~20:30 — 민정·병찬 공동 · 확정 전 · 12월 화 19:00 눈높이한자·한국사는 12월 학기까지</div>';
+        html += '<div>📚 ' + N_MJ + ' 저녁 숙제 — 화·목 20:20~21:05 토피아 숙제 · 수·금 20:05~20:55 수학 숙제 · 월 21:00~21:30 수학 숙제(짧게)</div>';
       }
       if(anyVacWk && !holDt && !hasCamp && anyIntens){
         html += '<div>🌴 겨울방학 집중 2주 (1/4~1/15) 주간 일과표</div>';
