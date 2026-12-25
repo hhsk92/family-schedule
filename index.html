@@ -573,6 +573,7 @@
   .dh-d.hol-d{color:var(--c-ride)}
   .dh-camp{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-academy);background:var(--c-academy-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
   .dh-fes{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-school);background:var(--c-school-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
+  .dh-hol{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-ride);background:var(--c-ride-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
   .dh-ev{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-school);background:var(--c-school-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
   .dh-ev.trip{color:var(--c-trip);background:var(--c-trip-bg)}
   .tt-table thead th{height:auto;min-height:54px;padding:4px 3px 3px}
@@ -719,7 +720,7 @@
         <span><i style="background:var(--c-school-bg);border:1px solid var(--c-school)"></i>등교 (1/25~2/5) · 개학 (3/2)</span>
         <span><i style="background:var(--c-free-bg);border:1px solid var(--c-free)"></i>봄방학 (2/6~3/1)</span>
         <span><i style="background:var(--c-trip-bg);border:1px solid var(--c-trip)"></i>가족 여행 (2/5~12 · 2/18~19)</span>
-        <span><i style="background:var(--c-ride-bg);border:1px solid var(--c-ride)"></i>신정 공휴일 (1/1)</span>
+        <span><i style="background:var(--c-ride-bg);border:1px solid var(--c-ride)"></i>신정 공휴일 (1/1) · 크리스마스 (12/25)</span>
         <span><i style="background:var(--c-school-bg);border:1px solid var(--c-school)"></i>겨울방학식 (12/30)</span>
         <span><i style="background:var(--card);border:2px solid var(--ink)"></i>오늘</span>
       </div>
@@ -1164,7 +1165,35 @@
     {id:"dec30_bus", s:"13:20", e:"13:35", days:["wed"], cat:"ride", title:"🚌 학교버스 하교", note:"13:20 출발 → 13:35 집 도착", meta:["학교버스"]},
     {id:"dec30_pm", s:"13:35", e:"17:30", days:["wed"], cat:"free", title:"오후 자유 · 독서 · 숙제 · 악기 연습", note:"첼로 연습 · 숙제 · 독서 · 놀이 · 17:30 토피아"}
   ];
+  /* ───────── 특정 날짜 오버라이드: 12/25(금) 크리스마스 — MJ 바이올린 11:00~12:00 · 토피아 등 휴원 ───────── */
+  /* 12/25 당일만 학기 중 시간표(금) 위에 덮어쓴다. 학교·토피아 휴원, 민정 바이올린 레슨만 11:00~12:00. */
+  function isChristmasDay(dt){ return !!dt && dt.y === 2026 && dt.m === 12 && dt.d === 25; }
+  var DEC25_SKIP = {sem_wake:1, sem_school:1, sem_snack:1, sem_study:1, sem_vin:1, sem_topi:1};
+  var DEC25_MJ = [
+    {id:"dec25_wake", s:"08:00", e:"09:00", days:["fri"], cat:"meal", title:"기상 · 아침 식사", note:"크리스마스 공휴일 — 학교 없음"},
+    {id:"dec25_free_am", s:"09:00", e:"10:50", days:["fri"], cat:"free", title:"오전 자유 · 독서", note:"바이올린 레슨 11:00 — 같은 동 윗층 · 도보 5분"},
+    {id:"dec25_vinmove", s:"10:50", e:"11:00", days:["fri"], cat:"ride", title:"바이올린 레슨 이동", note:"도보 5분"},
+    {id:"dec25_vin", s:"11:00", e:"12:00", days:["fri"], cat:"academy", title:"🎻 MJ VIOLIN (당일 11시)", note:"12/25 당일만 11:00~12:00 — 평소 금요일 16:30 레슨 · 같은 동 윗층 · 도보 5분", meta:["12/25 당일","11:00 레슨","토피아 휴원"]},
+    {id:"dec25_lunch", s:"12:00", e:"13:00", days:["fri"], cat:"meal", title:"점심 식사 & 휴식"},
+    {id:"dec25_pm", s:"13:00", e:"19:20", days:["fri"], cat:"free", title:"오후 자유 · 독서 · 숙제 · 악기 연습", note:"토피아 휴원 — 숙제·독서·바이올린 연습"}
+  ];
+  var DEC25_BC = [
+    {id:"dec25_wake", s:"08:00", e:"09:00", days:["fri"], cat:"meal", title:"기상 · 아침 식사", note:"크리스마스 공휴일 — 학교 없음"},
+    {id:"dec25_free_am", s:"09:00", e:"12:00", days:["fri"], cat:"free", title:"오전 자유 · 독서", note:"민정 바이올린 레슨(11:00~12:00) 동안 자유 시간"},
+    {id:"dec25_lunch", s:"12:00", e:"13:00", days:["fri"], cat:"meal", title:"점심 식사 & 휴식"},
+    {id:"dec25_pm", s:"13:00", e:"18:10", days:["fri"], cat:"study", title:"오후 자유 · 숙제 · 첼로 연습", note:"토피아 휴원 — 숙제·독서·첼로 연습"}
+  ];
   function dataForDay(child, day, dt){
+    if(isChristmasDay(dt)){
+      var xsrc = dataFor(child, "sem"), xout = [];
+      for(var xi=0; xi<xsrc.length; xi++){
+        var xit = xsrc[xi];
+        if(!day || xit.days.indexOf(day) < 0) continue;
+        if(DEC25_SKIP[xit.id]) continue;
+        xout.push(xit);
+      }
+      return xout.concat((child === "mj") ? DEC25_MJ : DEC25_BC);
+    }
     if(isWinterBreakDay(dt)){
       var src = dataFor(child, "sem"), out = [];
       for(var i=0;i<src.length;i++){
@@ -1595,6 +1624,7 @@
          +     '<span class="dh-d' + (today ? " today-d" : "") + (hol ? " hol-d" : "") + '">'
          +       dt.m + '/' + dt.d + (today ? ' 오늘' : '') + (hol ? ' ' + hol : '') + '</span>'
          +     (camp ? '<span class="dh-camp">🎻 캠프</span>' : '')
+         +     (isChristmasDay(dt) ? '<span class="dh-hol">🎄 크리스마스</span>' : '')
          +     (isWinterBreakDay(dt) ? '<span class="dh-fes">🏫 방학식</span>' : '')
          +     (evb ? '<span class="dh-ev">' + esc(evb) + '</span>' : '')
          +     (tpi ? '<span class="dh-ev trip">' + esc(tpi.chip) + '</span>' : '')
@@ -2052,12 +2082,13 @@
     var sp = document.getElementById("weekSpecial");
     if(sp){
       var dates = weekDates(WEEK_START), html = "", cls = "week-special";
-      var holDt = null, hasCamp = false, hasSwim = false, anyIntens = false, fesDt = null;
+      var holDt = null, xmasDt = null, hasCamp = false, hasSwim = false, anyIntens = false, fesDt = null;
       var hasJanOpen = false, hasMarOpen = false, hasMathFest = false, hasCic = false, hasGala = false, hasCie = false, hasEnd = false;
       var hasLunar = false, hasGangchon = false, anySchoolWk = false, anySpringWk = false, anyVacWk = false;
       for(var i=0;i<dates.length;i++){
         var dd = dates[i];
         if(holidayOf(dd)) holDt = dd;
+        if(isChristmasDay(dd)) xmasDt = dd;
         if(isWinterBreakDay(dd)) fesDt = dd;
         if(isCampDate(dd)) hasCamp = true;
         if(isSwimDate(dd)) hasSwim = true;
@@ -2086,6 +2117,10 @@
       if(holDt){
         cls += " holweek";
         html += '<div>🎌 ' + holDt.m + '/' + holDt.d + '(' + dn(holDt) + ') 신정 공휴일 — 학원·레슨 휴강 · 바이올린 연습도 쉽니다</div>';
+      }
+      if(xmasDt){
+        cls += " holweek";
+        html += '<div>🎄 ' + xmasDt.m + '/' + xmasDt.d + '(' + dn(xmasDt) + ') 크리스마스 — 학교·토피아 휴원 · ' + N_MJ + ' 바이올린 레슨만 11:00~12:00</div>';
       }
       if(hasCamp){
         cls += " campweek";
@@ -2191,6 +2226,7 @@
       if(isSemesterDate(dt)){ cls += " sem"; }
       if(isIntensiveDate(dt)){ cls += " intens"; mark = "집중"; }
       if(isCampDate(dt)){ cls += " camp"; mark = "캠프"; }
+      if(isChristmasDay(dt)){ cls += " hol"; mark = "성탄"; }
       if(holidayOf(dt)){ cls += " hol"; mark = "신정"; }
       if(isWinterBreakDay(dt)){ cls += " fes"; mark = "방학식"; }
       if(isSchoolAttendDate(dt)){
