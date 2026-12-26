@@ -476,6 +476,8 @@
   .cal-d.hol .cd-mark{color:var(--c-ride)}
   .cal-d.fes{background:var(--c-school-bg)}
   .cal-d.fes .cd-mark{color:var(--c-school)}
+  .cal-d.vac{background:var(--c-free-bg)}
+  .cal-d.vac .cd-mark{color:var(--c-free)}
   .cal-d.inweek{box-shadow:inset 0 0 0 1.5px var(--line-strong)}
   .cal-d.today{box-shadow:inset 0 0 0 2px var(--ink)}
   .cal-legend{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:8px;font-size:10px;font-weight:600;color:var(--ink-soft)}
@@ -1031,18 +1033,41 @@
   ];
 
   /* ───────── 특정 날짜 오버라이드: 12/30(수) 겨울방학식 ───────── */
-  /* 급식 후 13:00 종료 · 13:20 학교버스 출발 → 13:35 하교. 이 날만 학기 중 시간표 위에 덮어쓴다. */
+  /* 급식 후 13:00 종료 · 13:20 학교버스 출발 → 13:35 하교. 이 날만 학기 중 시간표 위에 덮어쓴다.
+     겨울방학 시작으로 토피아(BC TOPIA · MJ TOPIA LIVE)는 휴원 — 토피아 블록을 빼고 17:30 이후를 자유 시간으로 채운다. */
   function isWinterBreakDay(dt){ return !!dt && dt.y === 2026 && dt.m === 12 && dt.d === 30; }
   var DEC30_MJ = [
     {id:"dec30_school", s:"09:00", e:"13:00", days:["wed"], cat:"school", title:"🏫 겨울방학식 (급식 후 종료)", note:"급식 후 13:00 종료 · 13:20 학교버스 출발", meta:["수","학교"]},
     {id:"dec30_bus", s:"13:20", e:"13:35", days:["wed"], cat:"ride", title:"🚌 학교버스 하교", note:"13:20 출발 → 13:35 집 도착", meta:["학교버스"]},
     {id:"dec30_pm", s:"13:35", e:"16:25", days:["wed"], cat:"free", title:"오후 자유 · 독서 · 숙제 · 악기 연습", note:"바이올린 연습 · 숙제 · 독서 · 16:25 바이올린 레슨 출발"},
-    {id:"dec30_vinmove", s:"16:25", e:"16:30", days:["wed"], cat:"ride", title:"바이올린 레슨 이동", note:"도보 5분"}
+    {id:"dec30_vinmove", s:"16:25", e:"16:30", days:["wed"], cat:"ride", title:"바이올린 레슨 이동", note:"도보 5분"},
+    {id:"dec30_eve", s:"17:30", e:"19:20", days:["wed"], cat:"free", title:"오후 자유 · 독서 · 숙제", note:"토피아 휴원 — 바이올린 끝나고 저녁까지 자유 시간"}
   ];
   var DEC30_BC = [
     {id:"dec30_school", s:"09:00", e:"13:00", days:["wed"], cat:"school", title:"🏫 겨울방학식 (급식 후 종료)", note:"급식 후 13:00 종료 · 13:20 학교버스 출발", meta:["수","학교"]},
     {id:"dec30_bus", s:"13:20", e:"13:35", days:["wed"], cat:"ride", title:"🚌 학교버스 하교", note:"13:20 출발 → 13:35 집 도착", meta:["학교버스"]},
-    {id:"dec30_pm", s:"13:35", e:"17:30", days:["wed"], cat:"free", title:"오후 자유 · 독서 · 숙제 · 악기 연습", note:"첼로 연습 · 숙제 · 독서 · 놀이 · 17:30 토피아"}
+    {id:"dec30_pm", s:"13:35", e:"18:10", days:["wed"], cat:"free", title:"오후 자유 · 독서 · 숙제 · 악기 연습", note:"첼로 연습 · 숙제 · 독서 · 놀이 · 토피아 휴원"}
+  ];
+  /* ───────── 특정 날짜 오버라이드: 12/31(목) 겨울방학 첫날 — 학교·토피아 휴원 ───────── */
+  /* 12/31 당일만 학기 중 시간표(목) 위에 덮어쓴다. 학교 수업 없음 · 토피아 휴원.
+     오전~낮은 집 일과(자유·점심·숙제)로 채우고, 그날 학원·레슨은 그대로 둔다 — BC 첼로 레슨 16:30 · MJ 수영 18:00. */
+  function isDec31Day(dt){ return !!dt && dt.y === 2026 && dt.m === 12 && dt.d === 31; }
+  var DEC31_SKIP = {sem_wake:1, sem_school:1, sem_snack:1, sem_topi:1, sem_dinner_thu:1};
+  var DEC31_MJ = [
+    {id:"dec31_wake", s:"08:15", e:"08:45", days:["thu"], cat:"meal", title:"기상 · 아침 식사", note:"겨울방학 첫날 — 여유로운 아침"},
+    {id:"dec31_am", s:"08:45", e:"12:00", days:["thu"], cat:"free", title:"오전 자유 · 독서", note:"학교 없음 — 겨울방학 첫날 · 집에서 여유롭게"},
+    {id:"dec31_lunch", s:"12:00", e:"13:00", days:["thu"], cat:"meal", title:"점심 식사 & 휴식"},
+    {id:"dec31_pm", s:"13:00", e:"16:20", days:["thu"], cat:"free", title:"오후 자유 · 독서 · 숙제 · 악기 연습", note:"바이올린 연습 · 숙제 · 독서 · 16:20 숙제 타임"}
+  ];
+  var DEC31_BC = [
+    {id:"dec31_wake", s:"08:15", e:"08:45", days:["thu"], cat:"meal", title:"기상 · 아침 식사", note:"겨울방학 첫날 — 여유로운 아침"},
+    {id:"dec31_am", s:"08:45", e:"12:00", days:["thu"], cat:"free", title:"오전 자유 · 독서", note:"학교 없음 — 겨울방학 첫날 · 집에서 여유롭게"},
+    {id:"dec31_lunch", s:"12:00", e:"13:10", days:["thu"], cat:"meal", title:"점심 식사 & 휴식"},
+    {id:"dec31_cprac", s:"13:10", e:"14:00", days:["thu"], cat:"music", title:"첼로 연습", meta:["목"]},
+    {id:"dec31_study", s:"14:00", e:"15:30", days:["thu"], cat:"study", title:"숙제 · 공부 타임", note:"교과셈 + 링크 + 독서"},
+    {id:"dec31_ar", s:"15:30", e:"16:30", days:["thu"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이", note:"16:30 첼로 레슨 전까지"},
+    {id:"dec31_eve", s:"17:30", e:"18:10", days:["thu"], cat:"free", title:"자유시간 · 저녁 준비", note:"토피아 휴원 — 첼로 끝나고 자유 시간"},
+    {id:"dec31_dinner", s:"18:10", e:"19:00", days:["thu"], cat:"meal", title:"저녁 식사"}
   ];
   /* ───────── 특정 날짜 오버라이드: 12/25(금) 크리스마스 — MJ 바이올린 11:00~12:00 · 토피아 등 휴원 ───────── */
   /* 12/25 당일만 학기 중 시간표(금) 위에 덮어쓴다. 학교·토피아 휴원, 민정 바이올린 레슨만 11:00~12:00. */
@@ -1075,6 +1100,24 @@
     {id:"dec26_free", s:"13:10", e:"18:00", days:["sat"], cat:"free", title:"자유 · 놀이"}
   ];
   function dataForDay(child, day, dt){
+    /* 공휴일(1/1 신정): 학교·토피아 없이 공휴일 하루 블록만 */
+    if(holidayOf(dt)){
+      var hol = holidayOf(dt);
+      return [{id:"holiday", s:"08:00", e:"21:30", days:[day], cat:"free",
+               title:"🎌 " + hol + " 공휴일 — 학원·레슨 휴강",
+               note:"가족과 함께 쉬는 날 · 오늘은 일정이 없어요",
+               meta:[hol + " 공휴일", "휴강"]}];
+    }
+    if(isDec31Day(dt)){
+      var vsrc = dataFor(child, "sem"), vout = [];
+      for(var vi=0; vi<vsrc.length; vi++){
+        var vit = vsrc[vi];
+        if(!day || vit.days.indexOf(day) < 0) continue;
+        if(DEC31_SKIP[vit.id]) continue;
+        vout.push(vit);
+      }
+      return vout.concat((child === "mj") ? DEC31_MJ : DEC31_BC);
+    }
     if(child === "bc" && isDec26Sat(dt) && day === "sat"){
       var dsrc = dataFor(child, "sem"), dout = [];
       for(var di=0; di<dsrc.length; di++){
@@ -1100,8 +1143,14 @@
       for(var i=0;i<src.length;i++){
         var it = src[i];
         if(!day || it.days.indexOf(day) < 0) continue;
-        if(it.id === "sem_school" || it.id === "sem_snack") continue;
+        if(it.id === "sem_school" || it.id === "sem_snack" || it.id === "sem_topi") continue;   /* 방학식 날 토피아 휴원 */
         if(child === "bc" && it.id === "sem_study") continue;
+        if(child === "mj" && it.id === "sem_vin"){
+          var dv = {};
+          for(var dk in it) dv[dk] = it[dk];
+          dv.note = "토피아 휴원 — 레슨 끝나고 귀가 (도보 5분)";
+          out.push(dv); continue;
+        }
         out.push(it);
       }
       return out.concat((child === "mj") ? DEC30_MJ : DEC30_BC);
@@ -1555,6 +1604,7 @@
          +     (camp ? '<span class="dh-camp">🎻 캠프</span>' : '')
          +     (isChristmasDay(dt) ? '<span class="dh-hol">🎄 크리스마스</span>' : '')
          +     (isWinterBreakDay(dt) ? '<span class="dh-fes">🏫 방학식</span>' : '')
+         +     (isDec31Day(dt) ? '<span class="dh-hol">❄️ 겨울방학</span>' : '')
          +     (evb ? '<span class="dh-ev">' + esc(evb) + '</span>' : '')
          +     (tpi ? '<span class="dh-ev trip">' + esc(tpi.chip) + '</span>' : '')
          +     (duo ? '<span class="duo-keys"><i class="k mj">MJ</i><i class="k bc">BC</i></span>' : '')
@@ -2083,6 +2133,7 @@
       if(isChristmasDay(dt)){ cls += " hol"; mark = "성탄"; }
       if(holidayOf(dt)){ cls += " hol"; mark = "신정"; }
       if(isWinterBreakDay(dt)){ cls += " fes"; mark = "방학식"; }
+      if(isDec31Day(dt)){ cls += " vac"; mark = "겨울방학"; }
       if(isSchoolAttendDate(dt)){
         cls += " sch";
         if(!mark) mark = (dt.y === 2027 && ((dt.m === 1 && dt.d === 25) || (dt.m === 3 && dt.d === 2))) ? "개학" : "등교";
