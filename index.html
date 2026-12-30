@@ -51,6 +51,8 @@
     --c-free-bg:#E6F7F5;
     --c-trip:#B45309;/* 주황 — 가족 여행 */
     --c-trip-bg:#FDF0D5;
+    --c-clinic:#7C3AED;/* 보라 — 병원·치과 */
+    --c-clinic-bg:#F1EBFE;
     --c-ride-block:#4B5563;/* 라이드 — 진한 회색 배경 + 흰 글씨 */
     --c-ride-block-2:#374151;
     --c-home-line:#D1D5DB;/* 집 일정 — 투명 배경 + 얇은 회색 테두리 */
@@ -96,6 +98,8 @@
       --c-free-bg:#102A28;
       --c-trip:#F5B461;
       --c-trip-bg:#3A2A12;
+      --c-clinic:#C4B5FD;
+      --c-clinic-bg:#2A2044;
       --c-ride-block:#4B5563;
       --c-ride-block-2:#374151;
       --c-home-line:rgba(255,255,255,.2);
@@ -385,6 +389,9 @@
   /* 가족 여행 블록 */
   .blk.cat-trip{--catc:var(--c-trip);--catbg:var(--c-trip-bg)}
   .tag.cat-trip{--catc:var(--c-trip);--catbg:var(--c-trip-bg)}
+  /* 병원·치과 블록 */
+  .blk.cat-clinic{--catc:var(--c-clinic);--catbg:var(--c-clinic-bg)}
+  .tag.cat-clinic{--catc:var(--c-clinic);--catbg:var(--c-clinic-bg)}
 
   /* 추천 슬롯 · 겹침(피할 시간) 오버레이 */
   .blk.ovl{
@@ -488,6 +495,7 @@
   .dh-d.today-d{color:var(--accent)}
   .dh-d.hol-d{color:var(--c-ride)}
   .dh-camp{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-academy);background:var(--c-academy-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
+  .dh-clinic{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-clinic);background:var(--c-clinic-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
   .dh-fes{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-school);background:var(--c-school-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
   .dh-hol{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-ride);background:var(--c-ride-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
   .dh-ev{font-family:Pretendard,sans-serif;font-size:8px;font-weight:800;color:var(--c-school);background:var(--c-school-bg);border-radius:999px;padding:0 4px;line-height:1.45;white-space:nowrap}
@@ -612,7 +620,7 @@
   body.fit .tt-table thead th.tt-corner{font-size:8px}
   body.fit .dh-n{font-size:12px;gap:2px}
   body.fit .dh-d{font-size:8px}
-  body.fit .dh-camp, body.fit .dh-fes, body.fit .dh-hol, body.fit .dh-ev{font-size:7px;padding:0 3px;line-height:1.35;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  body.fit .dh-camp, body.fit .dh-clinic, body.fit .dh-fes, body.fit .dh-hol, body.fit .dh-ev{font-size:7px;padding:0 3px;line-height:1.35;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   body.fit .today-pill{font-size:7.5px;padding:0 4px}
   body.fit .tt-spine .hr{font-size:8px;right:3px}
   body.fit .tt-spine .hm{width:4px}
@@ -765,7 +773,8 @@
     meal:    {n:"식사·휴식", legendN:"식사·휴식"},
     ride:    {n:"라이드·이동", c:"move", legendN:"라이드"},
     free:    {n:"독서·자유", legendN:"독서·자유"},
-    trip:    {n:"가족 여행", noLegend:true}
+    trip:    {n:"가족 여행", noLegend:true},
+    clinic:  {n:"병원·치과", noLegend:true}
   };
 
   var N_MJ = "MJ";
@@ -815,6 +824,18 @@
     {id:"campback", s:"12:00", e:"12:30", days:WEEK, cat:"ride", title:"🎻 캠프 귀가 · 라이드", note:"학교(음악실) → 집 · 30분 라이드 · 개별 하교", meta:["월~금","30분 라이드"]},
     {id:"lunch", s:"12:30", e:"13:05", days:WEEK, cat:"meal", title:"점심 식사 & 휴식", note:"13:05 바이올린 연습 시작"},
     {id:"vprac", s:"13:05", e:"13:30", days:WEEK, cat:"music", title:"바이올린 연습", note:"점심 먹고 13:30 자유 시간 전까지", meta:["평일"]}
+  ];
+
+  /* ───────── 특정 날짜 오버라이드: 1/22(금) 민정 치과 14:00~15:00 ───────── */
+  /* MJBC 캘린더에 12/26 예약으로 이미 등록된 [민정] 치과(2027-01-22(금) 14:00~15:00, 메모 "한 달 뒤 재방문 (2026-12-26 예약)").
+     오케스트라 캠프 주간 금요일의 오후 자유(free_pm 13:30~15:30)를 치과 진료 + 왕복 30분 라이드로 쪼갠다.
+     캘린더에 장소가 없어 이동은 다른 외부 일정처럼 30분 라이드로 확보. */
+  function isDentistDay(dt){ return !!dt && dt.y === 2027 && dt.m === 1 && dt.d === 22; }
+  var DENTIST_SKIP = {free_pm:1};
+  var DENTIST_MJ = [
+    {id:"dent_out", s:"13:30", e:"14:00", days:["fri"], cat:"ride", title:"🦷 치과 이동 · 라이드", note:"집 → 치과 · 30분 라이드", meta:["금","30분 라이드"]},
+    {id:"dent", s:"14:00", e:"15:00", days:["fri"], cat:"clinic", title:"🦷 민정 치과", note:"한 달 뒤 재방문 (12/26 예약) · 14:00~15:00 진료", meta:["금","치과","14:00"]},
+    {id:"dent_back", s:"15:00", e:"15:30", days:["fri"], cat:"ride", title:"🦷 치과 귀가 · 라이드", note:"치과 → 집 · 30분 라이드", meta:["금","30분 라이드"]}
   ];
 
   /* ───────── BC (2학년) · 겨울방학 (2027-01-04~) ───────── */
@@ -1188,7 +1209,16 @@
         for(var c=0;c<base.length;c++){
           if(!CAMP_SKIP[base[c].id]) camp.push(base[c]);
         }
-        return camp.concat(MJ_CAMP_DAY);
+        var campList = camp.concat(MJ_CAMP_DAY);
+        /* 1/22(금) 민정 치과 14:00~15:00 — 오후 자유(free_pm)를 치과·이동 블록으로 교체 */
+        if(isDentistDay(dt)){
+          var dent = [];
+          for(var dc=0; dc<campList.length; dc++){
+            if(!DENTIST_SKIP[campList[dc].id]) dent.push(campList[dc]);
+          }
+          return dent.concat(DENTIST_MJ);
+        }
+        return campList;
       }
     }
     /* BC 겨울방학 집중 2주(2027-01-04~15 평일): 민정과 함께 역사반 3~4교시(10:40~12:10)로 오전·점심 교체.
@@ -1603,6 +1633,7 @@
          +     '<span class="dh-d' + (today ? " today-d" : "") + (hol ? " hol-d" : "") + '">'
          +       dt.m + '/' + dt.d + (today ? ' 오늘' : '') + (hol ? ' ' + hol : '') + '</span>'
          +     (camp ? '<span class="dh-camp">🎻 캠프</span>' : '')
+         +     (isDentistDay(dt) ? '<span class="dh-clinic">🦷 치과</span>' : '')
          +     (isChristmasDay(dt) ? '<span class="dh-hol">🎄 크리스마스</span>' : '')
          +     (isWinterBreakDay(dt) ? '<span class="dh-fes">🏫 방학식</span>' : '')
          +     (isDec31Day(dt) ? '<span class="dh-hol">❄️ 겨울방학</span>' : '')
