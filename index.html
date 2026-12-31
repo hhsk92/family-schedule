@@ -1070,11 +1070,13 @@
     {id:"dec30_bus", s:"13:20", e:"13:35", days:["wed"], cat:"ride", title:"🚌 학교버스 하교", note:"13:20 출발 → 13:35 집 도착", meta:["학교버스"]},
     {id:"dec30_pm", s:"13:35", e:"18:10", days:["wed"], cat:"free", title:"오후 자유 · 독서 · 숙제 · 악기 연습", note:"첼로 연습 · 숙제 · 독서 · 놀이 · 토피아 휴원"}
   ];
-  /* ───────── 특정 날짜 오버라이드: 12/31(목) 겨울방학 첫날 — 학교·토피아 휴원 ───────── */
+  /* ───────── 특정 날짜 오버라이드: 12/31(목) 겨울방학 첫날 — 학교·토피아 휴원 · BC 첼로 13:00 ───────── */
   /* 12/31 당일만 학기 중 시간표(목) 위에 덮어쓴다. 학교 수업 없음 · 토피아 휴원.
-     오전~낮은 집 일과(자유·점심·숙제)로 채우고, 그날 학원·레슨은 그대로 둔다 — BC 첼로 레슨 16:30 · MJ 수영 18:00. */
+     오전~낮은 집 일과(자유·점심·숙제)로 채우고, 그날 학원·레슨은 그대로 둔다 — MJ 수영 18:00.
+     BC 첼로만 12/31 당일 13:00~14:00로 옮겼다(혜형 님 지시 "오후 1시로 변경 다바꿔줘" · MJBC 캘린더 12/31 단일 인스턴스만 변경, 다른 목요일은 16:30 그대로).
+     그래서 학기 목요일 첼로(sem_cello_thu 16:30)는 빼고, 점심을 13:00까지로 줄여 13:00 레슨 · 오후 자유를 17:30까지로 늘린다. */
   function isDec31Day(dt){ return !!dt && dt.y === 2026 && dt.m === 12 && dt.d === 31; }
-  var DEC31_SKIP = {sem_wake:1, sem_school:1, sem_snack:1, sem_topi:1, sem_dinner_thu:1};
+  var DEC31_SKIP = {sem_wake:1, sem_school:1, sem_snack:1, sem_topi:1, sem_dinner_thu:1, sem_cello_thu:1};
   var DEC31_MJ = [
     {id:"dec31_wake", s:"08:15", e:"08:45", days:["thu"], cat:"meal", title:"기상 · 아침 식사", note:"겨울방학 첫날 — 여유로운 아침"},
     {id:"dec31_am", s:"08:45", e:"12:00", days:["thu"], cat:"free", title:"오전 자유 · 독서", note:"학교 없음 — 겨울방학 첫날 · 집에서 여유롭게"},
@@ -1084,11 +1086,11 @@
   var DEC31_BC = [
     {id:"dec31_wake", s:"08:15", e:"08:45", days:["thu"], cat:"meal", title:"기상 · 아침 식사", note:"겨울방학 첫날 — 여유로운 아침"},
     {id:"dec31_am", s:"08:45", e:"12:00", days:["thu"], cat:"free", title:"오전 자유 · 독서", note:"학교 없음 — 겨울방학 첫날 · 집에서 여유롭게"},
-    {id:"dec31_lunch", s:"12:00", e:"13:10", days:["thu"], cat:"meal", title:"점심 식사 & 휴식"},
-    {id:"dec31_cprac", s:"13:10", e:"14:00", days:["thu"], cat:"music", title:"첼로 연습", meta:["목"]},
+    {id:"dec31_lunch", s:"12:00", e:"13:00", days:["thu"], cat:"meal", title:"점심 식사 & 휴식", note:"13:00 첼로 레슨 시작"},
+    {id:"dec31_cello", s:"13:00", e:"14:00", days:["thu"], cat:"academy", title:"🎻 BC CELLO (당일 13시)", note:"12/31 당일만 13:00~14:00 — 평소 목요일 16:30 레슨 · 시간 변경", meta:["12/31 당일","13:00 레슨"]},
     {id:"dec31_study", s:"14:00", e:"15:30", days:["thu"], cat:"study", title:"숙제 · 공부 타임", note:"교과셈 + 링크 + 독서"},
-    {id:"dec31_ar", s:"15:30", e:"16:30", days:["thu"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이", note:"16:30 첼로 레슨 전까지"},
-    {id:"dec31_eve", s:"17:30", e:"18:10", days:["thu"], cat:"free", title:"자유시간 · 저녁 준비", note:"토피아 휴원 — 첼로 끝나고 자유 시간"},
+    {id:"dec31_ar", s:"15:30", e:"17:30", days:["thu"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이", note:"첼로 레슨이 오후 1시로 옮겨져 오후는 자유 시간"},
+    {id:"dec31_eve", s:"17:30", e:"18:10", days:["thu"], cat:"free", title:"자유시간 · 저녁 준비", note:"토피아 휴원 — 저녁 준비"},
     {id:"dec31_dinner", s:"18:10", e:"19:00", days:["thu"], cat:"meal", title:"저녁 식사"}
   ];
   /* ───────── 특정 날짜 오버라이드: 12/25(금) 크리스마스 — MJ 바이올린 11:00~12:00 · 토피아 등 휴원 ───────── */
