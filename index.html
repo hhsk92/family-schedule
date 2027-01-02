@@ -806,6 +806,9 @@
     {id:"dinner2", s:"19:40", e:"20:20", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
     {id:"hw_topia_tt", s:"20:20", e:"21:05", days:["tue","thu"], cat:"study", title:"토피아 숙제", note:"화·목 저녁 토피아 숙제"},
     {id:"eve_tt", s:"21:05", e:"21:30", days:["tue","thu"], cat:"free", title:"자유 · 취침 준비", note:"토피아 숙제 후 여유 시간 · 21:30 취침 준비"},
+    /* 글로키움 — 매주 화 20:00~21:00 실시간 줌 글쓰기 2단계(꾸준한 글쓰기) · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정(1/2 지형 님 확인). 학기(12월) 시간표에는 넣지 않고 방학·개학·봄방학 시간표마다 넣는다.
+       MJ 화요일 저녁 식사(dinner2 19:40~20:20)·토피아 숙제(hw_topia_tt 20:20~21:05)와 시간이 겹쳐 두 레인(반 폭)으로 나뉘어 표시된다 — 기존 블록은 그대로 둠. */
+    {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
     {id:"sat_wake", s:"09:30", e:"10:00", days:["sat"], cat:"meal", title:"늦잠 · 아침"},
     {id:"sat_ar", s:"10:00", e:"11:00", days:["sat"], cat:"free", title:"AR 영어독서 (myON)"},
     {id:"sat_lunch", s:"12:00", e:"13:10", days:["sat"], cat:"meal", title:"점심 식사"},
@@ -860,6 +863,7 @@
     {id:"topia", s:"17:30", e:"18:10", days:WEEK, cat:"academy", title:"토피아 (비전트랙)", meta:["기기 2대","월~금"]},
     {id:"dinner", s:"18:10", e:"19:00", days:WEEK, cat:"meal", title:"저녁 식사"},
     {id:"free_eve", s:"19:00", e:"20:00", days:["tue","wed","thu","fri"], cat:"free", title:"자유시간 · 취침 준비"},
+    {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
     {id:"free_mon_pre", s:"19:00", e:"19:30", days:["mon"], cat:"free", title:"자유시간 · 눈높이 준비", note:"19:30 눈높이 시작 전"},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
     {id:"free_mon_eve", s:"20:30", e:"21:30", days:["mon"], cat:"free", title:"자유시간 · 취침 준비"},
@@ -943,6 +947,7 @@
   /* ───────── BC · 개학·등교 주간 (2027-01-25~02-05, 3/2 개학 이후) ───────── */
   /* BC_SEM 기준 + 월 19:30~20:30 눈높이(임시·점선, 민정·병찬 공동). 12월 학기 중(BC_SEM)에는 넣지 않는다. */
   var BC_SCH = BC_SEM.filter(function(it){ return it.id !== "sem_dinner_mon"; }).concat([
+    {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
     {id:"sch_dinner_mon", s:"20:30", e:"21:10", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"첼로 레슨·눈높이 끝 → 바로 저녁"},
     {id:"sch_free_mon", s:"21:10", e:"21:30", days:["mon"], cat:"free", title:"취침 준비"}
@@ -969,6 +974,7 @@
     {id:"sch_dinner_tt", s:"19:40", e:"20:20", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
     {id:"sch_hw_topia_tt", s:"20:20", e:"21:05", days:["tue","thu"], cat:"study", title:"토피아 숙제", note:"화·목 저녁 토피아 숙제"},
     {id:"sch_free_tt", s:"21:05", e:"21:30", days:["tue","thu"], cat:"free", title:"자유 · 취침 준비"},
+    {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
     {id:"sch_dinner_mon", s:"20:30", e:"21:00", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
     {id:"sch_hw_math_mon", s:"21:00", e:"21:30", days:["mon"], cat:"study", title:"수학 숙제 (짧게)", note:"월 저녁 수학 숙제 · 눈높이 후 가볍게 점검"},
@@ -1012,6 +1018,7 @@
     {id:"spr_dinner_tt", s:"19:40", e:"20:20", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
     {id:"spr_hw_topia_tt", s:"20:20", e:"21:05", days:["tue","thu"], cat:"study", title:"토피아 숙제", note:"화·목 저녁 토피아 숙제"},
     {id:"spr_free_tt", s:"21:05", e:"21:30", days:["tue","thu"], cat:"free", title:"자유 · 취침 준비"},
+    {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
     {id:"spr_dinner_mon", s:"20:30", e:"21:00", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
     {id:"spr_hw_math_mon", s:"21:00", e:"21:30", days:["mon"], cat:"study", title:"수학 숙제 (짧게)", note:"월 저녁 수학 숙제 · 눈높이 후 가볍게 점검"},
@@ -1041,6 +1048,7 @@
     {id:"spr_topia", s:"17:30", e:"18:10", days:WEEK, cat:"academy", title:"토피아 (비전트랙)", meta:["기기 2대","월~금"]},
     {id:"spr_dinner", s:"18:10", e:"19:00", days:WEEK, cat:"meal", title:"저녁 식사"},
     {id:"spr_free_eve", s:"19:00", e:"20:00", days:["tue","wed","thu","fri"], cat:"free", title:"자유시간 · 취침 준비"},
+    {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
     {id:"spr_free_mon_pre", s:"19:00", e:"19:30", days:["mon"], cat:"free", title:"자유시간 · 눈높이 준비", note:"19:30 눈높이 시작 전"},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
     {id:"spr_free_mon_eve", s:"20:30", e:"21:30", days:["mon"], cat:"free", title:"자유시간 · 취침 준비"},
