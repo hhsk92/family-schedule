@@ -792,8 +792,10 @@
     {id:"sat_vprac", s:"13:10", e:"14:00", days:["sat"], cat:"music", title:"바이올린 연습", meta:["토"]},
     {id:"free_pm", s:"13:30", e:"15:30", days:WEEK, cat:"free", title:"자유 · 놀이 · 독서", note:"1월 수영특강 취소로 오후 자유 시간 · 화·목은 15:30 STRT 수학 · 월·수·금은 15:30 짧은 쉼·간식 후 16:00 바이올린(임시)", meta:["평일","수영 취소"]},
     {id:"snack", s:"15:30", e:"16:00", days:["mon","wed","fri"], cat:"meal", title:"짧은 쉼 · 간식", note:"자유 시간 후 간식 → 16:00 바이올린 레슨(임시)"},
-    {id:"math", s:"15:30", e:"19:10", days:["tue","thu"], cat:"academy", title:"STRT 수학 (사하)", note:"사하STRT학원 · 1월 보충수업 15:30~16:20 포함 · 1/5(화)~1/28(목) 화·목 15:30~19:10 · 2월부터 정규 16:20~19:10 · 하원 라이드 19:10~19:40", meta:["화·목 15:30","보충 포함","확정"]},
-    {id:"mathback", s:"19:10", e:"19:40", days:["tue","thu"], cat:"ride", title:"수학 하원 · 라이드", note:"STRT 수학 → 집 · 30분 라이드", meta:["화·목","30분 라이드"]},
+    {id:"math", s:"15:30", e:"19:10", days:["tue","thu"], cat:"academy", title:"STRT 수학 (사하)", note:"사하STRT학원 · 1월 보충수업 15:30~16:20 포함 · 1/5(화)~1/28(목) 화·목 15:30~19:10 · 2월부터 정규 16:20~19:10 · 하원 라이드 19:10~19:30(화)·19:10~19:40(목)", meta:["화·목 15:30","보충 포함","확정"]},
+    /* 화요일 하원 라이드 19:10~19:30(20분) — 19:30 저녁 식사 시작과 겹치지 않게(1/2 확정). 목요일은 기존 19:10~19:40 그대로. */
+    {id:"mathback_tue", s:"19:10", e:"19:30", days:["tue"], cat:"ride", title:"수학 하원 · 라이드", note:"STRT 수학 → 집 · 19:30 저녁 식사 시작에 맞춰 20분 라이드", meta:["화","20분 라이드"]},
+    {id:"mathback", s:"19:10", e:"19:40", days:["thu"], cat:"ride", title:"수학 하원 · 라이드", note:"STRT 수학 → 집 · 30분 라이드", meta:["목","30분 라이드"]},
     {id:"vin_tmp", s:"16:00", e:"17:00", days:["mon","wed","fri"], cat:"academy", prov:true, title:"MJ VIOLIN (임시)", note:"확정 전 임시 시간표(점선) · 월·수·금 16:00~17:00 · 같은 동 윗층 · 도보 5분", meta:["월·수·금 16:00","임시·점선"]},
     {id:"vin_back", s:"17:00", e:"17:30", days:["mon","wed","fri"], cat:"free", title:"귀가 · 토피아 준비", note:"도보 5분 귀가 → 17:30 토피아 접속"},
     {id:"topia", s:"17:30", e:"19:15", days:["mon","wed","fri"], cat:"academy", title:"토피아 LIVE", meta:["기기 2대","월·수·금"]},
@@ -803,11 +805,13 @@
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
     {id:"dinner_mon", s:"20:30", e:"21:00", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
     {id:"hw_math_mon", s:"21:00", e:"21:30", days:["mon"], cat:"study", title:"수학 숙제 (짧게)", note:"월 저녁 수학 숙제 · 눈높이 후 가볍게 점검"},
-    {id:"dinner2", s:"19:40", e:"20:20", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
-    {id:"hw_topia_tt", s:"20:20", e:"21:05", days:["tue","thu"], cat:"study", title:"토피아 숙제", note:"화·목 저녁 토피아 숙제"},
-    {id:"eve_tt", s:"21:05", e:"21:30", days:["tue","thu"], cat:"free", title:"자유 · 취침 준비", note:"토피아 숙제 후 여유 시간 · 21:30 취침 준비"},
-    /* 글로키움 — 매주 화 20:00~21:00 실시간 줌 글쓰기 2단계(꾸준한 글쓰기) · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정(1/2 지형 님 확인). 학기(12월) 시간표에는 넣지 않고 방학·개학·봄방학 시간표마다 넣는다.
-       MJ 화요일 저녁 식사(dinner2 19:40~20:20)·토피아 숙제(hw_topia_tt 20:20~21:05)와 시간이 겹쳐 두 레인(반 폭)으로 나뉘어 표시된다 — 기존 블록은 그대로 둠. */
+    /* 1/2 확정: 민정 화요일 저녁은 글로키움에 맞춰 저녁 식사 19:30~20:00 · 글로키움 20:00~21:00 · 토피아 숙제 21:00~21:30으로 이어진다(화요일만 · 목요일은 아래 dinner2/hw_topia_tt/eve_tt 19:40~20:20·20:20~21:05·21:05~21:30 그대로). */
+    {id:"dinner2_tue", s:"19:30", e:"20:00", days:["tue"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁 · 20:00 글로키움 시작 전까지"},
+    {id:"hw_topia_tue", s:"21:00", e:"21:30", days:["tue"], cat:"study", title:"토피아 숙제", note:"글로키움 끝나고 21:00~21:30 토피아 숙제"},
+    {id:"dinner2", s:"19:40", e:"20:20", days:["thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
+    {id:"hw_topia_tt", s:"20:20", e:"21:05", days:["thu"], cat:"study", title:"토피아 숙제", note:"목요일 저녁 토피아 숙제"},
+    {id:"eve_tt", s:"21:05", e:"21:30", days:["thu"], cat:"free", title:"자유 · 취침 준비", note:"토피아 숙제 후 여유 시간 · 21:30 취침 준비"},
+    /* 글로키움 — 매주 화 20:00~21:00 실시간 줌 글쓰기 2단계(꾸준한 글쓰기) · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정(1/2 지형 님 확인). 학기(12월) 시간표에는 넣지 않고 방학·개학·봄방학 시간표마다 넣는다. */
     {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
     {id:"sat_wake", s:"09:30", e:"10:00", days:["sat"], cat:"meal", title:"늦잠 · 아침"},
     {id:"sat_ar", s:"10:00", e:"11:00", days:["sat"], cat:"free", title:"AR 영어독서 (myON)"},
@@ -954,7 +958,7 @@
   ]);
 
   /* ───────── MJ · 개학·등교 주간 (2027-01-25~02-05, 3/2 개학 이후) ───────── */
-  /* 학기 중(MJ_SEM) 기준으로 전환 + 화·목 STRT 수학(사하) 정규 16:20~19:10(2/2부터) + 등원 라이드 15:50~16:20 · 하원 라이드 19:10~19:40.
+  /* 학기 중(MJ_SEM) 기준으로 전환 + 화·목 STRT 수학(사하) 정규 16:20~19:10(2/2부터) + 등원 라이드 15:50~16:20 · 하원 라이드 19:10~19:30(화)·19:10~19:40(목).
      1월 마지막 보충수업 2회(1/26·1/28)만 dataForDay의 isJanBonusMath 오버라이드에서 15:30~19:10(보충 15:30~16:20 포함)로 바뀐다.
      12월 MJ_SEM의 화·목 수영(18:00)·눈높이(화 19:00)·숙제는 STRT 수학으로 대체된다. */
   var MJ_SCH = [
@@ -963,17 +967,21 @@
     {id:"sem_snack", s:"15:40", e:"16:20", days:["mon","wed","fri"], cat:"meal", title:"하교 · 간식 · 자유", note:"하교 후 간식 타임"},
     {id:"sch_snack_tt", s:"15:40", e:"15:50", days:["tue","thu"], cat:"meal", title:"하교 · 간식", note:"15:50 수학 등원 라이드 출발"},
     {id:"sch_mathout", s:"15:50", e:"16:20", days:["tue","thu"], cat:"ride", title:"수학 등원 · 라이드", note:"집 → 사하STRT학원 · 30분 라이드", meta:["화·목","30분 라이드"]},
-    {id:"sch_math", s:"16:20", e:"19:10", days:["tue","thu"], cat:"academy", title:"STRT 수학 (사하)", note:"사하STRT학원 · 정규 16:20~19:10 (2월부터 · 1월 보충수업 연장 미정) · 학교 15:40 종료 뒤 여유 · 하원 라이드 19:10~19:40", meta:["화·목 16:20","정규","확정"]},
-    {id:"sch_mathback", s:"19:10", e:"19:40", days:["tue","thu"], cat:"ride", title:"수학 하원 · 라이드", note:"STRT 수학 → 집 · 30분 라이드", meta:["화·목","30분 라이드"]},
+    {id:"sch_math", s:"16:20", e:"19:10", days:["tue","thu"], cat:"academy", title:"STRT 수학 (사하)", note:"사하STRT학원 · 정규 16:20~19:10 (2월부터 · 1월 보충수업 연장 미정) · 학교 15:40 종료 뒤 여유 · 하원 라이드 19:10~19:30(화)·19:10~19:40(목)", meta:["화·목 16:20","정규","확정"]},
+    {id:"sch_mathback_tue", s:"19:10", e:"19:30", days:["tue"], cat:"ride", title:"수학 하원 · 라이드", note:"STRT 수학 → 집 · 19:30 저녁 식사 시작에 맞춰 20분 라이드", meta:["화","20분 라이드"]},
+    {id:"sch_mathback", s:"19:10", e:"19:40", days:["thu"], cat:"ride", title:"수학 하원 · 라이드", note:"STRT 수학 → 집 · 30분 라이드", meta:["목","30분 라이드"]},
     {id:"sem_study_a", s:"16:20", e:"17:20", days:["mon"], cat:"study", title:"숙제 · 악기 연습", note:"바이올린 연습 · 눈높이 · 토피아 숙제"},
     {id:"sem_vin", s:"16:30", e:"17:30", days:["wed","fri"], cat:"academy", title:"바이올린 레슨", note:"레슨 끝나면 바로 토피아 접속", meta:["수·금 16:30"]},
     {id:"sem_topi", s:"17:30", e:"19:15", days:["mon","wed","fri"], cat:"academy", title:"토피아 LIVE", noteByDay:{wed:"레슨 끝나고 17:35 접속", fri:"레슨 끝나고 17:35 접속"}, meta:["기기 2대","월·수·금"]},
     {id:"sem_dinner_a", s:"19:15", e:"20:05", days:["wed","fri"], cat:"meal", title:"가족 저녁 식사"},
     {id:"sch_hw_math_wf", s:"20:05", e:"20:55", days:["wed","fri"], cat:"study", title:"수학 숙제", note:"수·금 저녁 수학 숙제"},
     {id:"sem_free_a", s:"20:55", e:"21:30", days:["wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
-    {id:"sch_dinner_tt", s:"19:40", e:"20:20", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
-    {id:"sch_hw_topia_tt", s:"20:20", e:"21:05", days:["tue","thu"], cat:"study", title:"토피아 숙제", note:"화·목 저녁 토피아 숙제"},
-    {id:"sch_free_tt", s:"21:05", e:"21:30", days:["tue","thu"], cat:"free", title:"자유 · 취침 준비"},
+    /* 1/2 확정: 민정 화요일 저녁은 글로키움에 맞춰 저녁 식사 19:30~20:00 · 글로키움 20:00~21:00 · 토피아 숙제 21:00~21:30(화요일만 · 목요일은 아래 sch_dinner_tt/sch_hw_topia_tt/sch_free_tt 19:40~20:20·20:20~21:05·21:05~21:30 그대로). */
+    {id:"sch_dinner_tue", s:"19:30", e:"20:00", days:["tue"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁 · 20:00 글로키움 시작 전까지"},
+    {id:"sch_hw_topia_tue", s:"21:00", e:"21:30", days:["tue"], cat:"study", title:"토피아 숙제", note:"글로키움 끝나고 21:00~21:30 토피아 숙제"},
+    {id:"sch_dinner_tt", s:"19:40", e:"20:20", days:["thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
+    {id:"sch_hw_topia_tt", s:"20:20", e:"21:05", days:["thu"], cat:"study", title:"토피아 숙제", note:"목요일 저녁 토피아 숙제"},
+    {id:"sch_free_tt", s:"21:05", e:"21:30", days:["thu"], cat:"free", title:"자유 · 취침 준비"},
     {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
     {id:"sch_dinner_mon", s:"20:30", e:"21:00", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
@@ -986,7 +994,7 @@
   ];
 
   /* ───────── MJ · 봄방학 (2027-02-06~03-01) ───────── */
-  /* 학교 수업 없음 · 겨울방학 역사 없음 · 화·목 STRT 수학(사하) 정규 16:20~19:10(2월부터) + 등원 라이드 15:50~16:20 · 하원 라이드 19:10~19:40 이어짐 */
+  /* 학교 수업 없음 · 겨울방학 역사 없음 · 화·목 STRT 수학(사하) 정규 16:20~19:10(2월부터) + 등원 라이드 15:50~16:20 · 하원 라이드 19:10~19:30(화)·19:10~19:40(목) 이어짐 */
   var MJ_SPR = [
     {id:"spr_wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사", note:"봄방학 — 여유로운 아침"},
     {id:"spr_mfree", s:"08:45", e:"11:00", days:WEEK, cat:"free", title:"오전 자유 · 독서"},
@@ -1004,8 +1012,9 @@
     {id:"spr_ar_mon", s:"13:30", e:"16:30", days:["mon"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유"},
     {id:"spr_ar_wf", s:"13:30", e:"16:25", days:["wed","fri"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유", note:"16:25 바이올린 이동 (같은 동 윗층 · 도보 5분)"},
     {id:"spr_mathout", s:"15:50", e:"16:20", days:["tue","thu"], cat:"ride", title:"수학 등원 · 라이드", note:"집 → 사하STRT학원 · 30분 라이드", meta:["화·목","30분 라이드"]},
-    {id:"spr_math", s:"16:20", e:"19:10", days:["tue","thu"], cat:"academy", title:"STRT 수학 (사하)", note:"사하STRT학원 · 정규 16:20~19:10 (2월부터 · 1월 보충수업 연장 미정) · 하원 라이드 19:10~19:40", meta:["화·목 16:20","정규","확정"]},
-    {id:"spr_mathback", s:"19:10", e:"19:40", days:["tue","thu"], cat:"ride", title:"수학 하원 · 라이드", note:"STRT 수학 → 집 · 30분 라이드", meta:["화·목","30분 라이드"]},
+    {id:"spr_math", s:"16:20", e:"19:10", days:["tue","thu"], cat:"academy", title:"STRT 수학 (사하)", note:"사하STRT학원 · 정규 16:20~19:10 (2월부터 · 1월 보충수업 연장 미정) · 하원 라이드 19:10~19:30(화)·19:10~19:40(목)", meta:["화·목 16:20","정규","확정"]},
+    {id:"spr_mathback_tue", s:"19:10", e:"19:30", days:["tue"], cat:"ride", title:"수학 하원 · 라이드", note:"STRT 수학 → 집 · 19:30 저녁 식사 시작에 맞춰 20분 라이드", meta:["화","20분 라이드"]},
+    {id:"spr_mathback", s:"19:10", e:"19:40", days:["thu"], cat:"ride", title:"수학 하원 · 라이드", note:"STRT 수학 → 집 · 30분 라이드", meta:["목","30분 라이드"]},
     {id:"spr_free_mon", s:"16:30", e:"17:30", days:["mon"], cat:"free", title:"자유시간 (바이올린 레슨 없는 날)"},
     {id:"spr_vinmove", s:"16:25", e:"16:30", days:["wed","fri"], cat:"ride", title:"바이올린 레슨 이동", note:"도보 5분이면 충분", meta:["도보 5분"]},
     {id:"spr_vin", s:"16:30", e:"17:30", days:["wed","fri"], cat:"academy", title:"바이올린 레슨", note:"끝나면 바로 귀가 (도보 5분)", meta:["수·금"]},
@@ -1015,9 +1024,12 @@
     {id:"spr_dinner_mwf", s:"19:15", e:"20:05", days:["wed","fri"], cat:"meal", title:"가족 저녁 식사"},
     {id:"spr_hw_math_wf", s:"20:05", e:"20:55", days:["wed","fri"], cat:"study", title:"수학 숙제", note:"수·금 저녁 수학 숙제"},
     {id:"spr_free_mwf", s:"20:55", e:"21:30", days:["wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
-    {id:"spr_dinner_tt", s:"19:40", e:"20:20", days:["tue","thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
-    {id:"spr_hw_topia_tt", s:"20:20", e:"21:05", days:["tue","thu"], cat:"study", title:"토피아 숙제", note:"화·목 저녁 토피아 숙제"},
-    {id:"spr_free_tt", s:"21:05", e:"21:30", days:["tue","thu"], cat:"free", title:"자유 · 취침 준비"},
+    /* 1/2 확정: 민정 화요일 저녁은 글로키움에 맞춰 저녁 식사 19:30~20:00 · 글로키움 20:00~21:00 · 토피아 숙제 21:00~21:30(화요일만 · 목요일은 아래 spr_dinner_tt/spr_hw_topia_tt/spr_free_tt 19:40~20:20·20:20~21:05·21:05~21:30 그대로). */
+    {id:"spr_dinner_tue", s:"19:30", e:"20:00", days:["tue"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁 · 20:00 글로키움 시작 전까지"},
+    {id:"spr_hw_topia_tue", s:"21:00", e:"21:30", days:["tue"], cat:"study", title:"토피아 숙제", note:"글로키움 끝나고 21:00~21:30 토피아 숙제"},
+    {id:"spr_dinner_tt", s:"19:40", e:"20:20", days:["thu"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁"},
+    {id:"spr_hw_topia_tt", s:"20:20", e:"21:05", days:["thu"], cat:"study", title:"토피아 숙제", note:"목요일 저녁 토피아 숙제"},
+    {id:"spr_free_tt", s:"21:05", e:"21:30", days:["thu"], cat:"free", title:"자유 · 취침 준비"},
     {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
     {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
     {id:"spr_dinner_mon", s:"20:30", e:"21:00", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
@@ -1209,6 +1221,9 @@
         tout.push(tripItemFor(day, dt));
         return tout;
       }
+      /* 2/9(화) 구정 여행 주간 — 여행지에서 글로키움(20:00~21:00) 수강 확정(1/2 혜형 님 "여행지에서 들을거야").
+         여행 블록을 20:00에서 끊어 그 사이에 글로키움을 넣고 21:00~21:30 여행 블록으로 이어 붙인다 — 겹침 없이 하루 전체가 이어진다. */
+      if(tp.id === "trip_lunar" && dt.m === 2 && dt.d === 9 && day === "tue") return tripLunarFeb9(day, dt);
       return [tripItemFor(day, dt)];
     }
     /* 오케스트라 캠프 주간(2027-01-18~22 평일): MJ은 오전을 캠프(+전후 30분 라이드)로 교체 */
@@ -1255,7 +1270,7 @@
           var jm = {};
           for(var jk in jit) jm[jk] = jit[jk];
           jm.s = "15:30"; jm.e = "19:10";
-          jm.note = "사하STRT학원 · 1월 보충수업 15:30~16:20 포함 · 1/26(화)·1/28(목)만 15:30~19:10 · 2/2(화)부터 정규 16:20~19:10 · 학교 15:40 종료와 10분 겹침 · 하원 라이드 19:10~19:40";
+          jm.note = "사하STRT학원 · 1월 보충수업 15:30~16:20 포함 · 1/26(화)·1/28(목)만 15:30~19:10 · 2/2(화)부터 정규 16:20~19:10 · 학교 15:40 종료와 10분 겹침 · 하원 라이드 19:10~19:30(화)·19:10~19:40(목)";
           jm.meta = ["화·목 15:30","보충 포함","확정"];
           jout.push(jm);
           continue;
@@ -1419,6 +1434,23 @@
             title: isLunarStart ? "🚗 구정 여행 출발 — 부산 → 서울 (자차)" : tp.title,
             note: (tp.dayNotes && tp.dayNotes[key]) || tp.note,
             meta: tp.meta};
+  }
+  /* 2/9(화) 구정 여행 날 — 여행 블록 08:00~20:00 · 글로키움 20:00~21:00(여행지에서 수강) · 여행 블록 21:00~21:30. 민정·병찬 둘 다 수강. */
+  function tripLunarFeb9(day, dt){
+    var tp = tripInfo(dt);
+    var base = tripItemFor(day, dt);
+    var am = {}; for(var k in base) am[k] = base[k];
+    am.id = "trip_lunar_2_9_day"; am.s = "08:00"; am.e = "20:00";
+    am.note = ((tp.dayNotes && tp.dayNotes["2-9"]) || tp.note) + " · 저녁 20:00 여행지에서 글로키움 수강";
+    var pm = {}; for(var k2 in base) pm[k2] = base[k2];
+    pm.id = "trip_lunar_2_9_evening"; pm.s = "21:00"; pm.e = "21:30";
+    pm.title = "✈️ 구정 여행 — 평창";
+    pm.note = "여행지에서 글로키움 수강 후 여행 계속 · 2/10 평창";
+    pm.meta = ["2/5~12","구정 여행","여행지에서 수강"];
+    var gl = {id:"glokiwoom", s:"20:00", e:"21:00", days:[day], cat:"academy", title:"글로키움",
+      note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 여행지에서 수강 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00",
+      meta:["화 20:00","여행지에서 수강","민정·병찬 동시 수강","확정"]};
+    return [am, gl, pm];
   }
   /* 학사일정 이벤트 — 요일 헤더·달력 표시용 */
   function dayEventBadge(dt){
