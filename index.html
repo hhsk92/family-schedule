@@ -783,7 +783,11 @@
   /* ───────── MJ (4학년) · 겨울방학 (2027-01-04~) ───────── */
   var MJ_VAC = [
     {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사 · 등교 준비", note:"등교 10:40 — 여유로운 아침 · 10:10 역사 등교 라이드 출발", meta:["월~금"]},
-    {id:"mfree", s:"08:45", e:"10:10", days:WEEK, cat:"free", title:"오전 자유 · 독서", note:"영어 방과후 폐강으로 오전이 비었어요 · 10:10 역사 등교 라이드 출발 → 10:40 등교 (차 8분)"},
+    /* 1/2 확정: 겨울방학 눈높이는 화요일 09:00~10:00(민정·병찬 공동). 화요일 오전 자유를 눈높이 앞뒤로 나눈다. */
+    {id:"mfree", s:"08:45", e:"10:10", days:["mon","wed","thu","fri"], cat:"free", title:"오전 자유 · 독서", note:"영어 방과후 폐강으로 오전이 비었어요 · 10:10 역사 등교 라이드 출발 → 10:40 등교 (차 8분)"},
+    {id:"mfree_tue_pre", s:"08:45", e:"09:00", days:["tue"], cat:"free", title:"눈높이 준비", note:"09:00 눈높이 시작 전 · 민정·병찬 함께"},
+    {id:"nl", s:"09:00", e:"10:00", days:["tue"], cat:"academy", title:"눈높이", note:"겨울방학 확정 시간표 · 민정·병찬 공동 · 화 09:00~10:00 ※ 1/19(화)는 오케스트라 캠프 09:30~12:00(등교 라이드 09:00~09:30)와 겹침", meta:["화 09:00","민정·병찬 공동","확정"]},
+    {id:"mfree_tue_post", s:"10:00", e:"10:10", days:["tue"], cat:"free", title:"역사 등교 준비", note:"10:10 역사 등교 라이드 출발"},
     {id:"histout", s:"10:10", e:"10:40", days:WEEK, cat:"ride", title:"역사 등교 · 라이드", note:"집 → 학교 차 8분 · 스쿨버스 없어 30분 라이드 확보", meta:["월~금","30분 라이드"]},
     {id:"hist", s:"10:40", e:"12:10", days:WEEK, cat:"academy", title:"역사 3~4교시", note:"10:40 등교 · 12:10 개별 하교 (스쿨버스 없음) · 라이드 10:10~10:40 · 12:10~12:40", meta:["학교","월~금"]},
     {id:"histback", s:"12:10", e:"12:40", days:WEEK, cat:"ride", title:"역사 하교 · 라이드", note:"학교 → 집 · 개별 하교 (스쿨버스 없음) · 30분 라이드", meta:["월~금","엄마 픽업"]},
@@ -799,12 +803,10 @@
     {id:"vin_tmp", s:"16:00", e:"17:00", days:["mon","wed","fri"], cat:"academy", prov:true, title:"MJ VIOLIN (임시)", note:"확정 전 임시 시간표(점선) · 월·수·금 16:00~17:00 · 같은 동 윗층 · 도보 5분", meta:["월·수·금 16:00","임시·점선"]},
     {id:"vin_back", s:"17:00", e:"17:30", days:["mon","wed","fri"], cat:"free", title:"귀가 · 토피아 준비", note:"도보 5분 귀가 → 17:30 토피아 접속"},
     {id:"topia", s:"17:30", e:"19:15", days:["mon","wed","fri"], cat:"academy", title:"토피아 LIVE", meta:["기기 2대","월·수·금"]},
-    {id:"dinner1", s:"19:15", e:"20:05", days:["wed","fri"], cat:"meal", title:"가족 저녁 식사"},
-    {id:"hw_math_wf", s:"20:05", e:"20:55", days:["wed","fri"], cat:"study", title:"수학 숙제", note:"수·금 저녁 수학 숙제"},
-    {id:"free1", s:"20:55", e:"21:30", days:["wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
-    {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
-    {id:"dinner_mon", s:"20:30", e:"21:00", days:["mon"], cat:"meal", title:"저녁 식사 (눈높이 후)", note:"눈높이 20:30 끝 → 바로 저녁"},
-    {id:"hw_math_mon", s:"21:00", e:"21:30", days:["mon"], cat:"study", title:"수학 숙제 (짧게)", note:"월 저녁 수학 숙제 · 눈높이 후 가볍게 점검"},
+    /* 1/2 확정: 겨울방학 눈높이가 화 09:00으로 옮겨 월요일 저녁은 수·금과 같은 흐름(토피아 19:15 종료 → 저녁 식사 → 수학 숙제 → 자유)으로 되돌린다(눈높이 추가 전 월요일 저녁과 동일). */
+    {id:"dinner1", s:"19:15", e:"20:05", days:["mon","wed","fri"], cat:"meal", title:"가족 저녁 식사"},
+    {id:"hw_math_wf", s:"20:05", e:"20:55", days:["mon","wed","fri"], cat:"study", title:"수학 숙제", note:"월·수·금 저녁 수학 숙제"},
+    {id:"free1", s:"20:55", e:"21:30", days:["mon","wed","fri"], cat:"free", title:"자유 · 독서 · 취침 준비"},
     /* 1/2 확정: 민정 화요일 저녁은 글로키움에 맞춰 저녁 식사 19:30~20:00 · 글로키움 20:00~21:00 · 토피아 숙제 21:00~21:30으로 이어진다(화요일만 · 목요일은 아래 dinner2/hw_topia_tt/eve_tt 19:40~20:20·20:20~21:05·21:05~21:30 그대로). */
     {id:"dinner2_tue", s:"19:30", e:"20:00", days:["tue"], cat:"meal", title:"저녁 식사", note:"수학 하원 후 저녁 · 20:00 글로키움 시작 전까지"},
     {id:"hw_topia_tue", s:"21:00", e:"21:30", days:["tue"], cat:"study", title:"토피아 숙제", note:"글로키움 끝나고 21:00~21:30 토피아 숙제"},
@@ -823,7 +825,7 @@
   /* 캠프 09:30~12:00 — 남성초 음악실·각 파트 연습실(교내), 스쿨버스 없는 개별 등하교라 전후 30분 라이드 확보.
      이 주에는 MJ_VAC의 오전(자유·역사·점심·바이올린 연습)을 아래 캠프 일정으로 교체한다.
      출처: 오케스트라 겨울방학 캠프 알림장(안연정 선생님, 12/30 — 참가비 1인당 13만 원·납부 12/31~1/6, 준비물 악기·악보 파일·필통·물통). */
-  var CAMP_SKIP = {wake:1, mfree:1, histout:1, hist:1, histback:1, lunch:1, vprac:1};
+  var CAMP_SKIP = {wake:1, mfree:1, mfree_tue_pre:1, mfree_tue_post:1, histout:1, hist:1, histback:1, lunch:1, vprac:1};
   var MJ_CAMP_DAY = [
     {id:"cwake", s:"08:15", e:"09:00", days:WEEK, cat:"meal", title:"기상 · 아침 식사 · 캠프 등교 준비", note:"오케스트라 캠프 09:30~12:00 · 09:00 출발 — 악기·악보 파일·필통·물통 챙기기", meta:["월~금","1/18~22"]},
     {id:"campout", s:"09:00", e:"09:30", days:WEEK, cat:"ride", title:"🎻 캠프 등교 · 라이드", note:"집 → 학교(음악실) · 여유 있게 30분", meta:["월~금","30분 라이드"]},
@@ -849,12 +851,15 @@
   var BC_VAC = [
     {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사",
       note:"1/18~22 겨울방학 3주차 — 교내 방과후 없어 등교 없음 · 여유롭게"},
-    {id:"mfree", s:"09:00", e:"11:20", days:WEEK, cat:"free", title:"오전 자유 · 독서", note:"오전 여유 시간 — 첼로 레슨(집 방문)은 오후 16:00"},
+    /* 1/2 확정: 겨울방학 눈높이는 화요일 09:00~10:00 — 화요일은 09:00~10:00 눈높이 후 10:00~11:20 오전 자유. */
+    {id:"mfree", s:"09:00", e:"11:20", days:["mon","wed","thu","fri"], cat:"free", title:"오전 자유 · 독서", note:"오전 여유 시간 — 첼로 레슨(집 방문)은 오후 16:00"},
+    {id:"nl", s:"09:00", e:"10:00", days:["tue"], cat:"academy", title:"눈높이", note:"겨울방학 확정 시간표 · 민정·병찬 공동 · 화 09:00~10:00", meta:["화 09:00","민정·병찬 공동","확정"]},
+    {id:"mfree_tue", s:"10:00", e:"11:20", days:["tue"], cat:"free", title:"오전 자유 · 독서", note:"눈높이 끝나고 10:00~11:20 자유 · 12:00 점심"},
     {id:"lunch", s:"12:00", e:"13:10", days:WEEK, cat:"meal", title:"점심 식사 & 휴식"},
     {id:"cprac", s:"13:10", e:"14:00", days:WEEK, cat:"music", title:"첼로 연습", meta:["월~금"]},
     {id:"study", s:"14:00", e:"15:30", days:WEEK, cat:"study", title:"숙제 · 공부 타임",
       noteByDay:{
-        mon:"눈높이 + 교과셈 + 링크 + 토피아 준비",
+        mon:"교과셈 + 링크 + 토피아 준비",
         tue:"교과셈 + 링크 + 토피아 단어·섀도잉 예습",
         wed:"교과셈 + 링크 + 토피아 단어·섀도잉 예습",
         thu:"교과셈 + 링크 + 토피아 단어·섀도잉 예습",
@@ -866,11 +871,10 @@
     {id:"ar", s:"15:30", e:"17:30", days:["tue","thu"], cat:"free", title:"AR 영어독서 (myON 15분+) & 자유·놀이"},
     {id:"topia", s:"17:30", e:"18:10", days:WEEK, cat:"academy", title:"토피아 (비전트랙)", meta:["기기 2대","월~금"]},
     {id:"dinner", s:"18:10", e:"19:00", days:WEEK, cat:"meal", title:"저녁 식사"},
-    {id:"free_eve", s:"19:00", e:"20:00", days:["tue","wed","thu","fri"], cat:"free", title:"자유시간 · 취침 준비"},
+    /* 1/2 확정: 겨울방학 눈높이가 화 09:00으로 옮겨 월요일 저녁은 저녁 식사 후 19:00~21:30 자유시간(화~금과 같은 19:00~20:00 자유 + 20:00~21:30 연장). */
+    {id:"free_eve", s:"19:00", e:"20:00", days:WEEK, cat:"free", title:"자유시간 · 취침 준비"},
     {id:"glokiwoom", s:"20:00", e:"21:00", days:["tue"], cat:"academy", title:"글로키움", note:"글로키움 2단계(꾸준한 글쓰기) 실시간 줌 수업 · 민정·병찬 동시 수강 · 2027-01-05(화) 시작 확정 · 매주 화 20:00~21:00", meta:["화 20:00","민정·병찬 동시 수강","확정"]},
-    {id:"free_mon_pre", s:"19:00", e:"19:30", days:["mon"], cat:"free", title:"자유시간 · 눈높이 준비", note:"19:30 눈높이 시작 전"},
-    {id:"nl_tmp", s:"19:30", e:"20:30", days:["mon"], cat:"academy", prov:true, title:"눈높이 (임시)", note:"확정 전 임시 시간표(점선) · 민정·병찬 공동 · 월 19:30~20:30", meta:["월 19:30","민정·병찬 공동","임시·점선"]},
-    {id:"free_mon_eve", s:"20:30", e:"21:30", days:["mon"], cat:"free", title:"자유시간 · 취침 준비"},
+    {id:"free_mon_eve", s:"20:00", e:"21:30", days:["mon"], cat:"free", title:"자유시간 · 취침 준비"},
     {id:"sat_wake", s:"08:30", e:"10:00", days:["sat"], cat:"meal", title:"아침 · 여유"},
     {id:"sat_am_free", s:"10:00", e:"13:00", days:["sat"], cat:"free", title:"자유 · 놀이 · 독서"},
     {id:"sat_lunch", s:"13:00", e:"13:30", days:["sat"], cat:"meal", title:"점심", note:"13:30 MARS 출발 전까지"},
@@ -885,10 +889,14 @@
   /* MJ와 같은 시간으로 역사반 3~4교시(10:40~12:10) — 남성초 교사주도 방과후(김정완 선생님) · 민정과 함께 등하원.
      BC_VAC의 오전 자유(09:00~11:20)·점심(12:00~13:10)을 아래 블록으로 바꿔 끼운다.
      1/18~22(겨울방학 3주차)에는 교내 방과후가 없어 BC_VAC 그대로 표시된다. */
-  var BC_HIST_SKIP = {wake:1, mfree:1, lunch:1};
+  /* 1/2 확정: BC_VAC의 화요일 오전 자유(mfree_tue 10:00~11:20)는 역사 등교(10:10)와 겹치므로 집중 2주에는 BC_HIST_DAY의 mfree_tue_pre/post로 대신한다. */
+  var BC_HIST_SKIP = {wake:1, mfree:1, mfree_tue:1, lunch:1};
   var BC_HIST_DAY = [
     {id:"wake", s:"08:15", e:"08:45", days:WEEK, cat:"meal", title:"기상 · 아침 식사 · 등교 준비", note:"등교 10:40 — 여유로운 아침 · 10:10 역사 등교 라이드 출발", meta:["월~금"]},
-    {id:"mfree", s:"08:45", e:"10:10", days:WEEK, cat:"free", title:"오전 자유 · 독서", note:"민정과 같은 역사 시간 · 10:10 역사 등교 라이드 출발 → 10:40 등교 (차 8분)"},
+    /* 1/2 확정: 1/5(화)·1/12(화) 눈높이 09:00~10:00(BC_VAC의 nl) — 화요일 오전 자유를 앞뒤로 나눈다. */
+    {id:"mfree", s:"08:45", e:"10:10", days:["mon","wed","thu","fri"], cat:"free", title:"오전 자유 · 독서", note:"민정과 같은 역사 시간 · 10:10 역사 등교 라이드 출발 → 10:40 등교 (차 8분)"},
+    {id:"mfree_tue_pre", s:"08:45", e:"09:00", days:["tue"], cat:"free", title:"눈높이 준비", note:"09:00 눈높이 시작 전 · 민정과 함께"},
+    {id:"mfree_tue_post", s:"10:00", e:"10:10", days:["tue"], cat:"free", title:"역사 등교 준비", note:"10:10 역사 등교 라이드 출발"},
     {id:"histout", s:"10:10", e:"10:40", days:WEEK, cat:"ride", title:"역사 등교 · 라이드", note:"집 → 학교 차 8분 · 스쿨버스 없어 30분 라이드 확보 · 민정·병찬 함께 등교", meta:["월~금","30분 라이드","민정·병찬 함께"]},
     {id:"hist", s:"10:40", e:"12:10", days:WEEK, cat:"academy", title:"역사반 (3~4교시)", note:"남성초 교사주도 방과후(김정완 선생님) · 10:40 등교 · 12:10 개별 하교 (스쿨버스 없음) · 민정과 함께 등하원 · 라이드 10:10~10:40 · 12:10~12:40", meta:["학교","월~금","민정과 함께"]},
     {id:"histback", s:"12:10", e:"12:40", days:WEEK, cat:"ride", title:"역사 하교 · 라이드", note:"학교 → 집 · 개별 하교 (스쿨버스 없음) · 30분 라이드 · 민정·병찬 함께 하교", meta:["월~금","엄마 픽업","민정·병찬 함께"]},
